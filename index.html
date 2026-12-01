@@ -1,187 +1,464 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مسار الحماية والتكفل</title>
+<title>مسار الحماية والتوجيه</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f4;--ink:#16252e;--card:#fff;--ac:#0f6b6b;--act:#fff;--mut:#51626c;--ln:#cfd9de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--ink:#e6eef2;--card:#17262e;--ac:#5cc4c0;--act:#08201f;--mut:#9fb2bc;--ln:#2b3d47}}
-:root[data-theme="dark"]{--bg:#0f1a20;--ink:#e6eef2;--card:#17262e;--ac:#5cc4c0;--act:#08201f;--mut:#9fb2bc;--ln:#2b3d47}
+:root{
+ --bg:#eef2f4;--ink:#16252e;--card:#fff;--ac:#0f6b6b;--act:#fff;--mut:#4f606a;--ln:#cfd9de;
+ --fs:1.08rem;--lh:1.85;--ls:0px;--gap:11px;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-contrast="high"]){
+  --bg:#0f1a20;--ink:#e6eef2;--card:#17262e;--ac:#5cc4c0;--act:#08201f;--mut:#9fb2bc;--ln:#2b3d47
+ }
+}
+:root[data-theme="dark"]:not([data-contrast="high"]){
+ --bg:#0f1a20;--ink:#e6eef2;--card:#17262e;--ac:#5cc4c0;--act:#08201f;--mut:#9fb2bc;--ln:#2b3d47
+}
+:root[data-contrast="high"]{
+ --bg:#000;--ink:#fff;--card:#121212;--ac:#ffd400;--act:#000;--mut:#ffe666;--ln:#ffd400
+}
+:root[data-font="lg"]{
+ --fs:1.28rem;--lh:2.12;--ls:.02em;--gap:15px
+}
+:root[data-simple="on"] .badge,
+:root[data-simple="on"] .more-box,
+:root[data-simple="on"] .opts-grid,
+:root[data-simple="on"] .sec-extra{
+ display:none!important
+}
+:root[data-simple="on"] .c{
+ border-inline-start-width:4px;padding:12px 14px
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.75 Tajawal,system-ui,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:400 var(--fs)/var(--lh) Tajawal,system-ui,sans-serif;
+ letter-spacing:var(--ls);word-spacing:.05em
+}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 16px}
-.hr{max-width:560px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.br{font-weight:800;font-size:1rem;line-height:1.3}
-.lg button{border:1px solid var(--ln);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:4px 10px;border-radius:8px;cursor:pointer}
-.lg button.on{border-color:var(--ac);font-weight:700}
-.ex{background:#b3261e;color:#fff;border:0;border-radius:10px;font:800 1rem Tajawal,system-ui;padding:10px 14px;cursor:pointer;white-space:nowrap}
-main{max-width:560px;margin:auto;padding:20px 16px 48px}
-h1{font-size:1.5rem;line-height:1.4;margin:.2em 0 .6em}
-h2{font-size:1.15rem;color:var(--ac);margin:1.5em 0 .45em}
-.badge{display:inline-block;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--mut);margin:2px 4px 8px 0}
-.o{display:block;width:100%;text-align:start;padding:15px 16px;margin:9px 0;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 14px}
+.hr{max-width:640px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.br{font-weight:800;font-size:1.02rem;line-height:1.35}
+.toolbar{max-width:640px;margin:8px auto 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tbtn{
+ border:1.5px solid var(--ln);background:var(--card);color:var(--ink);
+ font:700 .88rem Tajawal,system-ui;padding:7px 11px;border-radius:11px;cursor:pointer;min-height:40px
+}
+.tbtn.on{border-color:var(--ac);background:var(--ac);color:var(--act)}
+.lg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lg button{
+ border:1.5px solid var(--ln);background:var(--card);color:var(--ink);
+ font:inherit;font-size:.94rem;padding:7px 13px;border-radius:10px;cursor:pointer;min-height:40px
+}
+.lg button.on{border-color:var(--ac);background:var(--ac);color:var(--act);font-weight:700}
+.ex{
+ background:#b3261e;color:#fff;border:0;border-radius:11px;
+ font:800 .95rem Tajawal,system-ui;padding:9px 14px;cursor:pointer;white-space:nowrap;min-height:42px
+}
+main{max-width:640px;margin:auto;padding:22px 16px 58px}
+h1{font-size:1.52rem;line-height:1.45;margin:.2em 0 .65em}
+h2{font-size:1.18rem;color:var(--ac);margin:1.6em 0 .55em}
+.badge{
+ display:inline-block;background:var(--card);border:1px solid var(--ln);
+ border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--mut);margin:3px 4px 8px 0
+}
+.o{
+ display:block;width:100%;text-align:start;padding:16px 18px;margin:var(--gap) 0;
+ border:2px solid var(--ln);border-radius:15px;background:var(--card);
+ color:var(--ink);font:inherit;cursor:pointer;min-height:54px
+}
 .o.on{border-color:var(--ac);font-weight:700}
-.p{display:block;width:100%;padding:15px;margin-top:14px;border:0;border-radius:14px;background:var(--ac);color:var(--act);font:800 1.05rem Tajawal,system-ui;cursor:pointer;text-align:center;text-decoration:none}
+.sub-box{
+ margin:-4px 0 12px;padding:14px 16px;border-radius:14px;
+ background:var(--card);border:2px dashed var(--ac)
+}
+.sub-opts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sub-opts button{
+ flex:1;min-width:120px;padding:11px;border-radius:11px;border:1.5px solid var(--ln);
+ background:var(--bg);color:var(--ink);font:700 .98rem Tajawal,system-ui;cursor:pointer
+}
+.sub-opts button.on{background:var(--ac);color:var(--act);border-color:var(--ac)}
+textarea, .search-inp{
+ width:100%;padding:14px;border-radius:13px;border:2px solid var(--ln);
+ background:var(--card);color:var(--ink);font:inherit;margin:10px 0
+}
+textarea:focus, .search-inp:focus{outline:none;border-color:var(--ac)}
+.p{
+ display:block;width:100%;padding:16px;margin-top:calc(var(--gap) + 4px);
+ border:0;border-radius:15px;background:var(--ac);color:var(--act);
+ font:800 1.05rem Tajawal,system-ui;cursor:pointer;text-align:center;text-decoration:none;min-height:52px
+}
 .p.sec{background:var(--card);color:var(--ink);border:2px solid var(--ln)}
 .p[disabled]{opacity:.4;cursor:default}
 .dg{background:#b3261e;color:#fff}
-.bk{background:none;border:0;color:var(--mut);font:inherit;margin-top:14px;cursor:pointer;text-decoration:underline}
-.c{background:var(--card);border:1px solid var(--ln);border-inline-start:5px solid var(--ac);border-radius:12px;padding:12px 16px;margin:10px 0}
-.c p{margin:.3em 0}
-ul{padding-inline-start:1.2em;margin:.4em 0}
-li{margin:.45em 0}
-.m{color:var(--mut);font-size:.92rem}
-.toast{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--ac);min-height:1.4em}
+.bk{
+ background:none;border:0;color:var(--mut);font:inherit;
+ margin-top:16px;padding:8px 4px;cursor:pointer;text-decoration:underline;min-height:42px
+}
+.c{
+ background:var(--card);border:1px solid var(--ln);border-inline-start:5px solid var(--ac);
+ border-radius:13px;padding:14px 16px;margin:var(--gap) 0
+}
+.c p{margin:.4em 0}
+.law-tag{
+ display:inline-block;font-size:.82rem;font-weight:800;color:var(--ac);
+ background:var(--bg);padding:2px 9px;border-radius:7px;margin-bottom:6px
+}
+.sum-line{margin:0}
+.more-box{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln)}
+.more-btn{
+ background:none;border:0;color:var(--ac);font:700 .96rem Tajawal,system-ui;
+ padding:6px 2px;cursor:pointer;text-decoration:underline;min-height:38px
+}
+.opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:12px 0}
+.chk-pill{
+ display:flex;align-items:center;gap:9px;background:var(--card);
+ border:1.5px solid var(--ln);border-radius:11px;padding:10px 12px;font-size:.94rem;cursor:pointer;min-height:46px
+}
+.chk-pill input{accent-color:var(--ac);width:18px;height:18px;cursor:pointer;flex-shrink:0}
+ul{padding-inline-start:1.25em;margin:.45em 0}
+li{margin:.55em 0}
+.m{color:var(--mut);font-size:.94rem}
+.toast{margin-top:10px;font-size:.95rem;font-weight:700;color:var(--ac);min-height:1.5em}
 a{color:var(--ac)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media print{header,.lg,.p,.bk,.toast{display:none!important}body{background:#fff;color:#000}.c{break-inside:avoid}}
+@media print{
+ header,.lg,.p,.bk,.toast,.more-btn,.opts-grid{display:none!important}
+ body{background:#fff;color:#000}.c{break-inside:avoid}
+}
 </style></head><body>
-<header><div class="hr"><div class="br" id="br"></div><button class="ex" id="ex"></button></div></header>
-<main id="m"></main>
+<header role="banner">
+ <div class="hr">
+  <div class="br" id="br"></div>
+  <button class="ex" id="ex" type="button"></button>
+ </div>
+ <div class="toolbar" role="region" aria-label="أدوات الولوج والمكتبة">
+  <button class="tbtn" id="libbtn" type="button"></button>
+  <button class="tbtn" id="fbtn" type="button" aria-pressed="false"></button>
+  <button class="tbtn" id="cbtn" type="button" aria-pressed="false"></button>
+  <button class="tbtn" id="sbtn" type="button" aria-pressed="false"></button>
+  <button class="tbtn" id="spkbtn" type="button" aria-pressed="false"></button>
+ </div>
+</header>
+<main id="m" role="main" tabindex="-1"></main>
 <script>
 var U={
-br:['مسار الحماية والتكفل','مسار الحماية والتكفل','Parcours de protection et de prise en charge'],
-ex:['خروج سريع','خروج سريع','Quitter vite'],
-lg:['اختاري اللغة','اختاري اللغة','Choisissez la langue'],
-pv:['لا يحفظ هذا الموقع أي معطيات عنك.','هاد الموقع ما كيحفظ حتى معطى عليك.','Ce site ne conserve aucune donnée sur vous.'],
-q0:['هل يوجد خطر مباشر الآن؟','واش كاين خطر دابا؟','Y a-t-il un danger immédiat ?'],
-y:['نعم','إيه','Oui'],n:['لا','لا','Non'],
-em:['اتصلي الآن','تصلي دابا','Appelez maintenant'],
-emt:['اذهبي إلى مكان آمن. إذا كانت هناك إصابة فتوجهي إلى المستعجلات.','سيري لبلاصة آمنة. إلا كاينة إصابة سيري للمستعجلات.','Rejoignez un lieu sûr. En cas de blessure, allez aux urgences.'],
-p1:['الشرطة · 19','البوليس · 19','Police · 19'],p2:['الدرك الملكي · 177','الجندرمة · 177','Gendarmerie royale · 177'],
-go:['متابعة المسار','كملي المسار','Continuer le parcours'],
-q1:['لمن تطلبين المساعدة؟','لشكون كتطلبي المساعدة؟','Pour qui demandez-vous de l’aide ?'],
-w:[['لي','ليا','Pour moi'],['لامرأة أخرى','لوحدة أخرى','Pour une autre femme']],
-q2:['ماذا حدث؟ يمكنك اختيار أكثر من جواب.','شنو وقع؟ تقدري تختاري بزاف.','Que s’est-il passé ? Plusieurs choix possibles.'],
-ty:[
- ['جسدي أو جنسي أو تحرش','جسدي ولا جنسي ولا تحرش','Physique, sexuel ou harcèlement'],
- ['نفسي أو لفظي أو إكراه','نفسي ولا لفظي ولا إكراه','Psychologique, verbal ou contrainte'],
- ['اقتصادي: نفقة أو أموال أو بيت الزوجية','اقتصادي: نفقة ولا فلوس ولا بيت الزوجية','Économique : pension, biens, domicile conjugal'],
- ['رقمي: هاتف أو إنترنت','رقمي: تيليفون ولا أنترنت','Numérique : téléphone ou internet'],
- ['لا أعرف / أريد التوجيه','ما عرفتش / بغيت التوجيه','Je ne sais pas / Besoin d’orientation']
-],
-q3:['من هو المعتدي؟','شكون المعتدي؟','Qui est l’agresseur ?'],
-ag:[
- ['زوج أو خطيب أو مطلق','راجل ولا خطيب ولا مطلق','Époux, fiancé ou ex-conjoint'],
- ['فرد من العائلة أو له ولاية/سلطة','واحد من العائلة ولا عندو سلطة','Membre de la famille ou personne ayant autorité'],
- ['زميل في العمل أو مسؤول مهني','زميل فالخدمة ولا مسؤول','Collègue ou supérieur hiérarchique'],
- ['شخص غريب أو مجهول','واحد غريب ولا مجهول','Personne inconnue']
-],
-nx:['التالي','التالي','Suivant'],bk:['رجوع','رجوع','Retour'],
-rs:['خريطة طريقك القانونية والعملية','الخريطة ديالك القانونية والعملية','Votre parcours juridique et pratique'],
-oth:['القرار قرارها. ساعديها دون ضغط.','القرار ديالها. عاونيها بلا ما تضغطي عليها.','La décision lui appartient. Aidez sans pression.'],
-b1:['1. التصرف الفوري','1. شنو ديري دابا','1. Action immédiate'],
-b2:['2. أين أتوجه حسب حالتك؟','2. فين تمشي على حساب حالتك؟','2. Où aller selon votre situation ?'],
-sf:['3. أمان رقمي وعملي','3. أمان رقمي وعملي','3. Sécurité numérique et pratique'],
-sft:['إذا كنتِ تستعملين هاتفا أو حاسوبا مشتركا، أغلقي الصفحة بعد القراءة واستعملي زر "خروج سريع" عند الحاجة. لا تقومي بحظر حساب المعتدي قبل حفظ الأدلة الرقمية.','إلا كنتي كتستعملي تيليفون ولا بيسي مشترك، سدي الصفحة من بعد القراءة واستعملي زر "خروج سريع" ملي تحتاجي. ما تبلوكيش حساب المعتدي قبل ما تحفظي الأدلة الرقمية.','Si vous utilisez un appareil partagé, fermez la page après lecture et utilisez « Quitter vite ». Ne bloquez pas le compte de l’agresseur avant de sauvegarder les preuves numériques.'],
-lw:['4. ما يقوله القانون (حسب النوع والمعتدي)','4. شنو كيقول القانون (على حساب النوع والمعتدي)','4. Ce que dit la loi (selon les faits et l’auteur)'],
-b3:['5. الوثائق والأدلة المطلوبة لحالتك','5. الوثائق والأدلة اللي خاص تجمعي','5. Documents et preuves à rassembler'],
-b4:['6. تدابير الحماية وماذا بعد','6. تدابير الحماية وشنو غادي يوقع من بعد','6. Mesures de protection et suites'],
-cp:['نسخ ملخص الخريطة','نسخ ملخص الخريطة','Copier le résumé'],
-cpd:['تم نسخ ملخص الخريطة بنجاح.','تنسخ ملخص الخريطة مزيان.','Résumé copié.'],
-pr:['طباعة أو حفظ نسخة PDF','طباعة ولا حفظ نسخة PDF','Imprimer ou enregistrer en PDF'],
-sr:['المصادر القانونية والرسمية','المصادر القانونية والرسمية','Sources juridiques et officielles'],
-ds:['للتوجيه والتوعية فقط، وليس استشارة قانونية. آخر مراجعة للمحتوى: 26 نونبر 2026.','للتوجيه والتوعية بركا، ماشي استشارة قانونية. آخر مراجعة: 26 نونبر 2026.','À titre d’information, ce n’est pas un avis juridique. Dernière révision : 26 novembre 2026.']
+ br:['مسار الحماية والتوجيه','مسار الحماية والتوجيه','Parcours de protection et d’orientation'],
+ libbtn:['📚 المكتبة القانونية','📚 المكتبة القانونية','📚 Bibliothèque juridique'],
+ fbtn:['🔠 خط أكبر','🔠 خط أكبر','🔠 Texte grand'],
+ cbtn:['🌓 تباين عالٍ','🌓 تباين عالٍ','🌓 Contraste'],
+ sbtn:['📖 قراءة مبسطة','📖 قراءة مبسطة','📖 Simplifié'],
+ spk:['🔊 قارئ صوتي','🔊 قارئ صوتي','🔊 Audio'],
+ spkStop:['⏹ إيقاف الصوت','⏹ حبس الصوت','⏹ Arrêter'],
+ spkNo:['⚠️ المتصفح أو الهاتف لا يدعم النطق الصوتي باللغة العربية حالياً.','⚠️ التليفون ولا المتصفح ما كيدعمش القراءة الصوتية بالعربية دابا.','⚠️ La synthèse vocale n’est pas prise en charge sur cet appareil.'],
+ ex:['🚨 خروج سريع','🚨 خروج سريع','🚨 Quitter vite'],
+ lg:['اختاري اللغة','اختاري اللغة','Choisissez la langue'],
+ pv:['🔒 لا يحفظ هذا الموقع أي معطيات عنك.','🔒 هاد الموقع ما كيحفظ حتى معطى عليك.','🔒 Ce site ne conserve aucune donnée sur vous.'],
+ q0:['🚨 هل يوجد خطر مباشر الآن؟','🚨 واش كاين خطر دابا؟','🚨 Y a-t-il un danger immédiat ?'],
+ y:['نعم','إيه','Oui'],n:['لا','لا','Non'],
+ em:['🚨 اتصلي الآن','🚨 تصلي دابا','🚨 Appelez maintenant'],
+ emt:['🛡️ اذهبي إلى مكان آمن. إذا كانت هناك إصابة فتوجهي فوراً إلى المستعجلات.','🛡️ سيري لبلاصة آمنة. إلا كاينة إصابة سيري دابا للمستعجلات.','🛡️ Rejoignez un lieu sûr. En cas de blessure, allez aux urgences.'],
+ altEmTitle:['🧭 الاستماع والدعم وبدائل الاتصال بلغة واضحة:','🧭 الاستماع والدعم وبدائل الاتصال بلغة واضحة:','🧭 Écoute, soutien et alternatives d’urgence :'],
+ altEmList:[
+  ['🎧 منصة الاستماع والدعم والتوجيه (8350 · 7/24): للتبليغ عن أي اعتداء أو عنف ضد المرأة وطلب التوجيه.','🎧 منصة الاستماع والدعم والتوجيه (8350 · 7/24): للتبليغ عن أي اعتداء ولا عنف ضد المرأة وطلب التوجيه.','🎧 Plateforme d’écoute, soutien et orientation (8350 · 7/24) : signalement des violences et orientation.'],
+  ['📞 إذا تعذر الاتصال المباشر، اطلبي من شخص موثوق الاتصال بـ 8350 أو 19 أو 177 نيابة عنكِ.','📞 إلا ما قدرتيش تتصلي نيشان، طلبي من شي واحد كتثقي فيه يتصل بـ 8350 ولا 19 ولا 177 بلاصتك.','📞 Si l’appel direct est difficile, demandez à un tiers de confiance d’appeler le 8350, 19 ou 177.'],
+  ['✍️ إذا كان الكلام أو السمع صعباً، اكتبي ما وقع بوضوح أو استعيني بشخص موثوق أو مترجم لغة الإشارة عند الإمكان.','✍️ إلا كانت الهضرة ولا السمع صعاب، كتبي شنو وقع بوضوح ولا استعيني بشخص موثوق ولا مترجم لغة الإشارة إلا أمكن.','✍️ En cas de difficulté de parole ou d’audition, écrivez clairement les faits ou faites-vous assister.'],
+  ['🏥 توجهي مباشرة إلى أقرب مستشفى عمومي أو مركز شرطة أو درك ملكي أو خلية استقبال بالمحكمة.','🏥 سيري نيشان لأقرب سبيطار عمومي ولا كوميسارية ولا الجدارمية ولا خلية الاستقبال فالمحكمة.','🏥 Rendez-vous directement à l’hôpital public, au commissariat, à la gendarmerie ou au pôle d’accueil du tribunal.']
+ ],
+ p1:['📞 الشرطة · 19','📞 البوليس · 19','📞 Police · 19'],
+ p2:['📞 الدرك الملكي · 177','📞 الجدارمية · 177','📞 Gendarmerie royale · 177'],
+ p3:['🎧 منصة الاستماع والدعم والتوجيه · 8350 (7/24)','🎧 منصة الاستماع والدعم والتوجيه · 8350 (7/24)','🎧 Plateforme d’écoute et d’orientation · 8350 (7/24)'],
+ go:['➡️ متابعة المسار','➡️ كملي المسار','➡️ Continuer le parcours'],
+ q1:['لمن تطلبين المساعدة؟','لشكون كتطلبي المساعدة؟','Pour qui demandez-vous de l’aide ?'],
+ w:[['لي','ليا','Pour moi'],['لامرأة أخرى','لوحدة أخرى','Pour une autre femme']],
+ q2:['ماذا حدث؟ يمكنك اختيار أكثر من نوع (وفق القانون 103.13).','شنو وقع؟ تقدري تختاري كثر من نوع (حسب القانون 103.13).','Que s’est-il passé ? Plusieurs choix possibles (Loi 103.13).'],
+ ty:[
+  ['💥 جسدي: ضرب، جرح، دفع، خنق...','💥 جسدي: ضرب، جرح، دفع، خنق...','💥 Physique : coups, blessures, bousculade, strangulation...'],
+  ['🛑 جنسي: اغتصاب، فرض علاقة، تحرش جنسي، لمس...','🛑 جنسي: اغتصاب، فرض علاقة، تحرش جنسي، لمس...','🛑 Sexuel : viol, rapport forcé, harcèlement sexuel, attouchements...'],
+  ['🗣️ نفسي أو لفظي أو إكراه: سب، تهديد، إهانة، عزل، مراقبة...','🗣️ نفسي ولا لفظي ولا إكراه: سب، تهديد، إهانة، عزل، مراقبة...','🗣️ Psychologique / verbal : insultes, menaces, humiliation, isolement...'],
+  ['💰 اقتصادي: نفقة، أموال، بيت الزوجية، منع من العمل...','💰 اقتصادي: نفقة، فلوس، بيت الزوجية، منع من الخدمة...','💰 Économique : pension, biens, domicile conjugal, empêchement de travailler...'],
+  ['📱 رقمي: صور، رسائل، حسابات، نشر، ابتزاز إلكتروني...','📱 رقمي: تصاور، ميساجات، حسابات، نشر، ابتزاز إلكتروني...','📱 Numérique : images, messages, comptes, diffusion, chantage en ligne...'],
+  ['🧭 لا أعرف التكييف بعد (ساعدني على تحديده)','🧭 ما عرفتش التكييف من بعد (عاوني نحددو)','🧭 Je ne connais pas encore la qualification (m’aider à l’identifier)']
+ ],
+ digExtQ:['⚠️ هل يهددكِ بنشر الصور/المعطيات أو يطلب مقابلاً مالياً أو جنسياً (ابتزاز)؟','⚠️ واش كيهددك ينشر التصاور/المعطيات ولا كيطلب فلوس ولا مقابل جنسي (ابتزاز)؟','⚠️ Menace-t-il de diffuser des contenus ou exige-t-il une contrepartie (chantage) ?'],
+ descTitle:['📝 صفي باختصار ماذا حدث للضحية:','📝 وصفي باختصار شنو وقع للضحية:','📝 Décrivez brièvement ce qui s’est passé :'],
+ descSub:['🔒 يتم التحليل داخل هاتفك فقط ولا يُرسل لأي خادم. اكتبي كلمات بسيطة (مثل: ضربني، طردني من الدار، كيهددني بتصاوري، ما كيصرفش على ولادو، تحرش بيا في الخدمة...).','🔒 هاد التحليل كيدار غير فتيليفونك بوحدو وما كيمشي لحتى بلاصة. كتبي كلمات بساط (بحال: ضربني، طردني من الدار، كيهددني بتصاوري، ما كيصرفش، تحرش بيا...).','🔒 L’analyse reste strictement locale sur votre appareil. Écrivez quelques mots simples sur les faits.'],
+ descPh:['اكتبي هنا ما وقع...','كتبي هنا شنو وقع...','Écrivez ici ce qui s’est passé...'],
+ analyzeBtn:['🔍 تحليل الوقائع وتحديد نوع العنف','🔍 تحليل الوقائع وتحديد نوع العنف','🔍 Analyser et identifier le type de violence'],
+ detectedMsg:['✅ بناءً على وصفك، تم تحديد التصنيف التالي (يمكنك تعديله إذا أردتِ):','✅ على حساب الوصف ديالك، ها التصنيف اللي بان (تقدري تبدليه إلا بغيتي):','✅ D’après votre description, voici la qualification identifiée (modifiable) :'],
+ q3:['من هو المعتدي؟','شكون المعتدي؟','Qui est l’auteur des faits ?'],
+ ag:[
+  ['زوج أو خطيب أو طالق','راجل ولا خطيب ولا طالق','Époux, fiancé ou ex-conjoint'],
+  ['فرد من العائلة أو له ولاية/سلطة','واحد من العائلة ولا عندو سلطة','Membre de la famille ou personne ayant autorité'],
+  ['زميل في العمل أو مسؤول مهني','زميل فالخدمة ولا مسؤول','Collègue ou supérieur hiérarchique'],
+  ['شخص غريب أو مجهول','واحد غريب ولا مجهول','Personne inconnue']
+ ],
+ q4:['هل الحالة تتعلق بقاصرة (أقل من 18 سنة)؟','واش الحالة كتخص قاصرة (قل من 18 عام)؟','La situation concerne-t-elle une mineure (moins de 18 ans) ?'],
+ mn:[
+  ['لا، راشدة','لا، راشدة','Non, majeure'],
+  ['نعم، قاصرة','إيه، قاصرة','Oui, mineure']
+ ],
+ q5:['♿ هل الضحية في وضعية إعاقة؟','♿ واش الضحية فوضعية إعاقة؟','♿ La victime est-elle en situation de handicap ?'],
+ dsb:[
+  ['لا، وضعية عادية','لا، وضعية عادية','Non, sans handicap signalé'],
+  ['👁️ إعاقة بصرية أو ضعف بصر','👁️ إعاقة بصرية ولا ضعف البصر','👁️ Handicap visuel ou basse vision'],
+  ['🦻 إعاقة سمعية أو صعوبة نطق/سمع','🦻 إعاقة سمعية ولا صعوبة الهضرة/السمع','🦻 Handicap auditif ou de parole'],
+  ['♿ إعاقة حركية أو ذهنية/إدراكية','♿ إعاقة حركية ولا ذهنية/إدراكية','♿ Handicap moteur ou mental/cognitif']
+ ],
+ nx:['التالي','التالي','Suivant'],bk:['↩️ رجوع','↩️ رجوع','↩️ Retour'],
+ rs:['🗺️ خريطة طريقك القانونية والعملية','🗺️ الخريطة ديالك القانونية والعملية','🗺️ Votre parcours juridique et pratique'],
+ oth:['🤝 القرار قرارها. ساعديها دون ضغط.','🤝 القرار ديالها. عاونيها بلا ما تضغطي عليها.','🤝 La décision lui appartient. Aidez sans pression.'],
+ locTitle:['📍 التنزيل المحلي بالرشيدية (جهة درعة تافيلالت):','📍 التنزيل المحلي بالرشيدية (جهة درعة تافيلالت):','📍 Ancrage local à Errachidia (Drâa-Tafilalet) :'],
+ locSteps:[
+  ['المرحلة 1 — الاستماع والسلامة: الاتصال بمنصة الاستماع والدعم والتوجيه (8350 · 7/24) أو أرقام الطوارئ (19 / 177) وتأمين مكان آمن.','المرحلة 1 — الاستماع والسلامة: الاتصال بمنصة الاستماع والدعم والتوجيه (8350 · 7/24) ولا أرقام الطوارئ (19 / 177) وتأمين بلاصة آمنة.','Étape 1 — Écoute et sécurité : appeler le 8350 (7/24) ou les numéros d’urgence (19 / 177) et rejoindre un lieu sûr.'],
+  ['المرحلة 2 — التوجيه القضائي والمؤسساتي بالرشيدية: التوجه إلى خلايا الاستقبال والتوجيه للنساء والأطفال بالمحكمة أو المصالح المختصة أو الصحية وفق معايير التوجيه المعتمدة.','المرحلة 2 — التوجيه القضائي والمؤسساتي بالرشيدية: التوجه لخلايا الاستقبال والتوجيه للنساء والأطفال بالمحكمة ولا المصالح المختصة ولا الصحية حسب معايير التوجيه.','Étape 2 — Orientation judiciaire et locale à Errachidia : s’adresser aux cellules d’accueil/orientation du tribunal ou services compétents.'],
+  ['المرحلة 3 — الإثبات والتكييف: حفظ الشهادات الطبية أو الأدلة الرقمية أو الوثائق المرجعية وعرض الوقائع لتكييفها قانونياً وفق القانون 103.13 ومجموعة القانون الجنائي.','المرحلة 3 — الإثبات والتكييف: حفظ الشهادات الطبية ولا الأدلة الرقمية ولا الوثائق وعرض الوقائع باش تكيف قانونياً حسب القانون 103.13 والقانون الجنائي.','Étape 3 — Preuves et qualification : conserver certificats, preuves numériques ou pièces pour qualification selon la loi 103.13.'],
+  ['المرحلة 4 — الحماية والولوج للعدالة: متابعة تدابير الحماية والمساطر وتفعيل الدعم المؤسساتي أو الحقوقي المؤكد محلياً بالرشيدية.','المرحلة 4 — الحماية والولوج للعدالة: تتبع تدابير الحماية والمساطر وتفعيل الدعم المؤسساتي ولا الحقوقي المؤكد محلياً بالرشيدية.','Étape 4 — Protection et accès à la justice : suivi des mesures de protection et recours locaux vérifiés à Errachidia.']
+ ],
+ minBox:['🛡️ تنبيه ومسار خاص بالقاصرات (حماية الطفولة):','🛡️ تنبيه ومسار خاص بالقاصرات (حماية الطفولة):','🛡️ Repères spécifiques aux mineures (protection de l’enfance) :'],
+ minTxt:[
+  'عندما تكون الضحية قاصرة، تولي النيابة العامة وقضاء الأحداث/الأسرة وخلايا التكفل/التوجيه بالنساء والأطفال عناية خاصة للمصلحة الفضلى للطفلة، وتُشدَّد العقوبات القانونية في حالات الاستغلال أو الاعتداء أو التغرير. يُستحسن التوجه فوراً إلى خلية الاستقبال والتوجيه بالمحكمة أو المصالح المختصة برفقة ولي أمر موثوق أو جهة حماية.',
+  'ملي كتكون الضحية قاصرة، النيابة العامة وقضاء الأحداث/الأسرة وخلايا التوجيه بالنساء والأطفال كيعطيو أولوية قصوى للمصلحة الفضلى للطفلة، وكتغلاض العقوبات القانونية فحالات الاعتداء ولا الاستغلال. من الأفضل التوجه دابا لخلية الاستقبال بالمحكمة ولا المصالح المختصة مع شخص موثوق ولا جهة حماية.',
+  'Lorsqu’une victime est mineure, le parquet, la justice des mineurs/de la famille et les cellules dédiées accordent une attention particulière à l’intérêt supérieur de l’enfant, avec peines aggravées.'
+ ],
+ dsbBox:['♿ تشديد العقوبة ومسطرة وضعية الإعاقة:','♿ تغليظ العقوبة ومسطرة وضعية الإعاقة:','♿ Aggravation et démarche en situation de handicap :'],
+ dsbLaw:[
+  '⚖️ تشديد العقوبة: يراعي القانون المغربي (القانون رقم 103.13 ومجموعة القانون الجنائي) وضعية الإعاقة كظرف يشدد العقوبة في عدد من الأفعال الجرمية الموجهة ضد المرأة أو الشخص في وضعية إعاقة، مع كفالة الحق في الحماية والولوج للعدالة دون تمييز.',
+  '⚖️ تغليظ العقوبة: القانون المغربي (القانون 103.13 والقانون الجنائي) كيراعي وضعية الإعاقة كظرف كيزيد فالعقوبة فبزاف ديال الحالات، مع ضمان الحق فالحماية والوصول للعدالة بلا تمييز.',
+  '⚖️ Aggravation de la peine : la législation marocaine (loi n° 103.13 et Code pénal) retient la situation de handicap comme facteur d’aggravation dans plusieurs infractions.'
+ ],
+ dsbGuide:[
+  ['🤝 إرشاد عام لوضعية الإعاقة: يُستحسن الاستعانة بشخص موثوق أو مواكب عند التوجه للمصالح المختصة، والتنبيه بوضوح إلى وضعية الإعاقة منذ الاستقبال الأولي لتيسير الإجراءات وحماية الحقوق.','🤝 إرشاد عام لوضعية الإعاقة: من الأفضل تمشي معاك شي واحد كتثقي فيه ولا مواكب ملي تتوجهي للمصالح المختصة، وتعلميهم بوضعية الإعاقة من اللول باش يسهلو الإجراءات ويحفظو حقوقك.','🤝 Orientation générale handicap : faites-vous accompagner par un tiers de confiance si souhaité et signalez la situation dès l’accueil.'],
+  ['👁️ مسطرة الإعاقة البصرية: استعملي زر «قارئ صوتي» و«خط أكبر» و«تباين عالٍ»، واطلبي قراءة الوثائق والمحاضر بصوت واضح قبل التوقيع على أي مستند.','👁️ مسطرة الإعاقة البصرية: استعملي «قارئ صوتي» و«خط أكبر» و«تباين عالٍ»، وطلبي يقراو لك الوثائق والمحاضر مزيان قبل ما تسني على حتى ورقة.','👁️ Démarche handicap visuel : utilisez la lecture audio, l’agrandissement du texte et le contraste élevé, et demandez la lecture intégrale des pièces avant signature.'],
+  ['🦻 مسطرة الإعاقة السمعية أو النطق: دوّني الوقائع كتابياً بوضوح أو استعيني بشخص موثوق أو مترجم لغة الإشارة عند الإمكان، واطلبي توضيح كل خطوة مكتوبة بوضوح.','🦻 مسطرة الإعاقة السمعية ولا النطق: قيدي كل شي مكتوب بوضوح ولا استعيني بشخص موثوق ولا مترجم لغة الإشارة إلا أمكن، وطلبي يشرحو لك كل مرحلة مكتوبة بوضوح.','🦻 Démarche handicap auditif/parole : consignez les faits par écrit ou faites-vous assister par un tiers de confiance ou interprète LSF.'],
+  ['♿ مسطرة الإعاقة الحركية أو الذهنية: استفسري مسبقاً عن ولوجية المرفق أو الفضاء المهيأ، واطلبي مرافقة أو دعماً واضحاً ومبسطاً خطوة بخطوة لتيسير الإجراءات.','♿ مسطرة الإعاقة الحركية ولا الذهنية: سولي قبل على سهولة الولوج للمرفق ولا الفضاء المهيأ، وطلبي مرافقة ولا شرح مبسط خطوة بخطوة باش تسهل الإجراءات.','♿ Démarche handicap moteur/cognitif : vérifiez l’accessibilité des lieux et demandez un accompagnement étape par étape.']
+ ],
+ more:['اقرأ المزيد','قرا المزيد','Lire plus'],
+ less:['إخفاء التفاصيل','خبي التفاصيل','Réduire'],
+ b1:['🚨 1. التصرف الفوري والتحسيس بالسلامة','🚨 1. شنو ديري دابا وشنو خاصك تعرفي','🚨 1. Action immédiate et repères de sécurité'],
+ b2:['🏥 2. التوجيه نحو الجهات المختصة والمراحل المحلية','🏥 2. فين تمشي والمراحل المحلية بالرشيدية','🏥 2. Orientation et étapes locales à Errachidia'],
+ sf:['🔐 3. الأمان الرقمي وحفظ الأدلة','🔐 3. أمان رقمي وحفظ الأدلة','🔐 3. Sécurité numérique et conservation des preuves'],
+ sft:['إذا كنتِ تستعملين هاتفا أو حاسوبا مشتركا، أغلقي الصفحة بعد القراءة واستعملي زر "خروج سريع" عند الحاجة. لا تقومي بحظر حساب المعتدي قبل حفظ الأدلة الرقمية.','إلا كنتي كتستعملي تيليفون ولا بيسي مشترك، سدي الصفحة من بعد القراءة واستعملي زر "خروج سريع" ملي تحتاجي. ما تبلوكيش حساب المعتدي قبل ما تحفظي الأدلة الرقمية.','Si vous utilisez un appareil partagé, fermez la page après lecture et utilisez « Quitter vite ». Ne bloquez pas le compte avant d’avoir conservé les preuves numériques.'],
+ lw:['⚖️ 4. التكييف القانوني والعقوبات المقررة','⚖️ 4. التكييف القانوني والعقوبات المقررة','⚖️ 4. Qualification juridique et sanctions'],
+ b3:['📄 5. الوثائق والأدلة والولوج للعدالة','📄 5. الوثائق والأدلة والوصول للعدالة','📄 5. Pièces, preuves et accès à la justice'],
+ b4:['🛡️ 6. تدابير الحماية والولوج للعدالة','🛡️ 6. تدابير الحماية والوصول للعدالة','🛡️ 6. Mesures de protection et accès à la justice'],
+ pick:['اختاري المحاور التي تريدين تضمينها في الملخص أو الطباعة:','اختاري المحاور اللي بغيتي تدخليها فالملخص ولا الطباعة:','Choisissez les sections à inclure dans le résumé ou l’impression :'],
+ secLabels:[
+  ['التصرف الفوري','التصرف الفوري','Action immédiate'],
+  ['التوجيه والمراحل المحلية','التوجيه والمراحل المحلية','Orientation et étapes locales'],
+  ['الأمان الرقمي','الأمان الرقمي','Sécurité numérique'],
+  ['التكييف القانوني','التكييف القانوني','Qualification juridique'],
+  ['الوثائق والعدالة','الوثائق والعدالة','Pièces et justice'],
+  ['تدابير الحماية','تدابير الحماية','Protection'],
+  ['وضعية الإعاقة','وضعية الإعاقة','Handicap']
+ ],
+ cp:['📋 نسخ الملخص المخصص','📋 نسخ الملخص المخصص','📋 Copier le résumé personnalisé'],
+ cpd:['تم نسخ الملخص المخصص بنجاح.','تنسخ الملخص المخصص مزيان.','Résumé personnalisé copié.'],
+ cpe:['تعذر النسخ التلقائي؛ يمكنك التحديد والنسخ يدوياً.','ما قدرش يتنسخ راسو؛ تقدري تسيليكسيوني وتنسخي بيدك.','Copie automatique indisponible ; sélectionnez et copiez manuellement.'],
+ pr:['🖨️ طباعة أو حفظ نسخة PDF','🖨️ طباعة ولا حفظ نسخة PDF','🖨️ Imprimer ou enregistrer en PDF'],
+ sr:['📚 المصادر القانونية والمرجعية الرسمية','📚 المصادر القانونية والمرجعية الرسمية','📚 Sources juridiques et référentiels officiels'],
+ libTitle:['📚 المكتبة القانونية التفاعلية (العنف ضد النساء)','📚 المكتبة القانونية التفاعلية (العنف ضد النساء)','📚 Bibliothèque juridique interactive'],
+ libSearch:['ابحثي برقم الفصل أو بكلمة (مثل: 404، طرد، صور، تحرش، نفقة، إعاقة...)','قلبي برقم الفصل ولا بكلمة (بحال: 404، طرد، تصاور، تحرش، نفقة، إعاقة...)','Rechercher par article ou mot-clé (ex: 404, images, harcèlement, pension...)'],
+ libEmpty:['لا توجد نتائج مطابقة لبحثك. جربي كلمة أخرى.','ما كاينة حتى نتيجة مطابقة. جربي كلمة أخرى.','Aucun résultat trouvé. Essayez un autre mot-clé.'],
+ ds:['للتوجيه والتوعية والولوج للمعلومة القانونية فقط، وليس استشارة قانونية. يعتمد التوجيه على القانون 103.13 ودليل المعايير النموذجية للتكفل بالنساء والأطفال (رئاسة النيابة العامة). آخر مراجعة: 1 دجنبر 2026.','للتوجيه والتوعية بركا، ماشي استشارة قانونية. معتمد على القانون 103.13 ودليل المعايير النموذجية للتكفل بالنساء والأطفال ديال رئاسة النيابة العامة. آخر مراجعة: 1 دجنبر 2026.','À titre d’information et d’orientation uniquement, sans valeur de consultation juridique. Mise à jour : 1 décembre 2026.']
 };
 
+var LIBRARY=[
+ {ref:'المادة 1 · القانون 103.13',cat:'تعريف العنف',ar:'تعرف العنف ضد المرأة بأنه كل فعل مادي أو معنوي أو امتناع أساسه التمييز بسبب الجنس، يترتب عليه ضرر جسدي أو نفسي أو جنسي أو اقتصادي للمرأة.',dr:'كتعرف العنف ضد المرأة بلي هو أي فعل مادي ولا معنوي ولا امتناع مبني على التمييز بسبب الجنس، وكينتج عليه ضرر جسدي ولا نفسي ولا جنسي ولا اقتصادي.',fr:'Définit la violence à l’égard des femmes comme tout acte matériel ou moral ou abstention fondé sur la discrimination liée au sexe entraînant un préjudice physique, psychologique, sexuel ou économique.'},
+ {ref:'المادة 10 · القانون 103.13',cat:'خلايا التكفل والتوجيه',ar:'تُحدث خلايا للتكفل بالنساء ضحايا العنف بالمحاكم الابتدائية ومحاكم الاستئناف وبالمصالح المركزية واللاممركزة للقطاعات المكلفة بالصحة والشباب والمرأة والمديرية العامة للأمن الوطني والقيادة العليا للدرك الملكي.',dr:'كتحدث خلايا للتكفل بالنساء ضحايا العنف فالمحاكم الابتدائية ومحاكم الاستئناف وفالسبيطارات ومصالح المرأة والبوليس والجدارمية.',fr:'Institue des cellules de prise en charge des femmes victimes de violences auprès des tribunaux, hôpitaux, services sociaux, Police et Gendarmerie.'},
+ {ref:'الفصل 404 · القانون الجنائي',cat:'العنف الجسدي',ar:'يُعاقب بالحبس من سنة إلى ثلاث سنوات وغرامة إذا ارتُكب الضرب أو الجرح عمداً ضد امرأة بسبب جنسها أو ضد امرأة حامل أو في وضعية إعاقة أو من طرف الزوج أو الخطيب أو الطالق أو أحد الأصول، وتُشدد العقوبة في حالة العجز الذي يتجاوز 20 يوماً.',dr:'الحبس من عام لـ 3 سنين وغرامة إلا تدار الضرب ولا الجرح عمداً ضد المرأة بسبب جنسها ولا حامل ولا فوضعية إعاقة ولا من الراجل ولا الخطيب ولا الطالق، وكتغلاض العقوبة إلا فات العجز 20 يوم.',fr:'Emprisonnement de 1 à 3 ans et amende pour coups et blessures volontaires commis contre une femme en raison de son sexe, enceinte, en situation de handicap ou par le conjoint/ex-conjoint.'},
+ {ref:'الفصلان 486 و 488 · القانون الجنائي',cat:'العنف الجنسي (الاغتصاب)',ar:'الاغتصاب هو مواقعة رجل لامرأة بدون رضاها، ويُعاقب عليه بالسجن من خمس إلى عشر سنوات. وتُرفع العقوبة من عشر إلى عشرين سنة إذا كانت الضحية قاصرة دون 18 سنة أو عاجزة أو معاقة أو حاملاً أو كان الفاعل من الأصول أو ممن لهم سلطة عليها.',dr:'الاغتصاب هو مواقعة راجل لامرأة بلا رضاها، وعقوبتو السجن من 5 لـ 10 سنين. وكتطلع العقوبة من 10 لـ 20 عام إلا كانت الضحية قاصرة قل من 18 عام ولا معاقة ولا حامل ولا الفاعل عندو سلطة عليها.',fr:'Le viol est puni de 5 à 10 ans de réclusion, portée de 10 à 20 ans si la victime est mineure de moins de 18 ans, enceinte, en situation de handicap ou si l’auteur a autorité.'},
+ {ref:'الفصلان 503-1-1 و 503-1-2 · القانون الجنائي',cat:'التحرش الجنسي',ar:'يُعد مرتكباً لجريمة التحرش الجنسي كل من أمعن في مضايقة الغير في الفضاءات العمومية أو غيرها بأفعال أو أقوال أو إشارات ذات طبيعة جنسية، أو بواسطة رسائل مكتوبة أو إلكترونية أو تسجيلات أو صور. وتُضاعف العقوبة إذا كان الفاعل زميلاً في العمل أو له سلطة أو زوجاً أو من الأصول.',dr:'كيتعتبر تحرش جنسي أي مضايقة فالأماكن العمومية ولا غيرها بكلام ولا إشارات جنسية ولا ميساجات ولا تصاور. وكتضاعف العقوبة إلا كان الفاعل زميل فالخدمة ولا عندو سلطة ولا راجلها ولا من العائلة.',fr:'Réprime le harcèlement sexuel dans l’espace public ou par voie électronique/écrite. Peine doublée si l’auteur est collègue, supérieur hiérarchique, conjoint ou ascendant.'},
+ {ref:'الفصل 503-2-1 · القانون الجنائي',cat:'الإكراه على الزواج',ar:'يُعاقب بالحبس من ستة أشهر إلى سنة وغرامة من أكره شخصاً على الزواج باستعمال العنف أو التهديد، وتُضاعف العقوبة إذا ارتُكب الإكراه ضد امرأة بسبب جنسها أو قاصرة أو في وضعية إعاقة.',dr:'الحبس من 6 شهور لعام وغرامة للي كيجبر شي واحد على الزواج بالعنف ولا التهديد، وكتضاعف العقوبة إلا كانت الضحية مرأة ولا قاصرة ولا فوضعية إعاقة.',fr:'Emprisonnement de 6 mois à 1 an pour contrainte au mariage par violence ou menace ; peine doublée si la victime est femme, mineure ou en situation de handicap.'},
+ {ref:'الفصلان 444-1 و 444-2 · القانون الجنائي',cat:'السب والقذف',ar:'يُعاقب بغرامة مالية كل من ارتكب السب أو القذف ضد المرأة بسبب جنسها.',dr:'كيعاقب بغرامة مالية كل من سبّ ولا قذف المرأة بسبب الجنس ديالها.',fr:'Punit d’amende l’injure et la diffamation commises à l’égard d’une femme en raison de son sexe.'},
+ {ref:'الفصل 480-1 · القانون الجنائي',cat:'الطرد من بيت الزوجية',ar:'يُعاقب بالحبس من شهر واحد إلى ثلاثة أشهر وغرامة عن الطرد من بيت الزوجية أو الامتناع عن إرجاع الزوج المطرود إليه، وتُضاعف العقوبة في حالة العود.',dr:'الحبس من شهر لـ 3 شهور وغرامة على الطرد من بيت الزوجية ولا عدم إرجاع الزوج المطرود، وكتضاعف العقوبة إلا تعاود الفعل.',fr:'Emprisonnement de 1 à 3 mois et amende pour expulsion du domicile conjugal ou refus de réintégration ; peine doublée en cas de récidive.'},
+ {ref:'الفصل 526-1 · القانون الجنائي',cat:'تبديد الأموال الأسرية',ar:'يُعاقب بالحبس من شهر إلى ستة أشهر وغرامة أحد الزوجين في حالة تبديد أو تفويت أمواله بسوء نية وبقصد الإضرار بالزوج الآخر أو الأبناء أو التحايل على مستحقات النفقة والسكن.',dr:'الحبس من شهر لـ 6 شهور وغرامة لأحد الزوجين إلا بدد ولا باع أملاكو بسوء نية باش يضر الزوج الآخر ولا الولاد ولا يتهرب من النفقة والسكن.',fr:'Emprisonnement de 1 à 6 mois et amende contre l’époux qui dissipe ou cède ses biens de mauvaise foi pour nuire au conjoint/enfants ou contourner la pension.'},
+ {ref:'الفصول 447-1 إلى 447-3 · القانون الجنائي',cat:'العنف الرقمي والحياة الخاصة',ar:'يُعاقب بالحبس من ستة أشهر إلى ثلاث سنوات كل من قام عمداً بالتقاط أو تسجيل أو بث أو توزيع أقوال أو معلومات صادرة بشكل خاص أو سري، أو التقط صورة شخص في مكان خاص دون موافقته، أو نشر ادعاءات كاذبة أو تركيبات للتشهير. وتُشدد العقوبة من سنة إلى خمس سنوات إذا ارتُكب الفعل من طرف الزوج أو الخطيب أو الطالق أو أحد الأصول أو ضد قاصرة أو امرأة بسبب جنسها.',dr:'الحبس من 6 شهور لـ 3 سنين للي صور ولا سجل ولا نشر كلام ولا تصاور خاصة بلا موافقة، ولا دار مونتاج للتشهير. وكتطلع العقوبة من عام لـ 5 سنين إلا دارها الراجل ولا الخطيب ولا الطالق ولا ضد قاصرة ولا مرأة.',fr:'Emprisonnement de 6 mois à 3 ans pour captation, enregistrement ou diffusion sans consentement de paroles ou images privées, ou montage diffamatoire. Porté de 1 à 5 ans si commis par conjoint/ex-conjoint ou contre une mineure/femme.'},
+ {ref:'الفصل 538 · القانون الجنائي',cat:'الابتزاز والتهديد بالإفشاء',ar:'يُعاقب بالحبس من سنة إلى خمس سنوات وغرامة كل من حصل على مبلغ مالي أو أوراق أو توقيع أو منفعة بواسطة التهديد بإفشاء أو نسبة أمور شائنة (مثل تهديد بنشر صور أو أسرار خاصة).',dr:'الحبس من عام لـ 5 سنين وغرامة للي خدا فلوس ولا منفعة بالتهديد بنشر فضيحة ولا تصاور ولا أسرار خاصة.',fr:'Emprisonnement de 1 à 5 ans et amende pour extorsion de fonds, signature ou avantage sous la menace de révélations ou imputations diffamatoires.'},
+ {ref:'المواد 82-5-2 و 88-1 و 302 · المسطرة الجنائية',cat:'تدابير الحماية الفورية',ar:'تخول للنيابة العامة وقاضي التحقيق والمحكمة الأمر بإرجاع المحضون، إنذار المعتدي بعدم الاعتداء، منع التصرف في الأموال المشتركة، الإيداع بمراكز الإيواء، منع الاتصال أو الاقتراب من الضحية، وعقد الجلسات بشكل سري.',dr:'كتعطي للنيابة العامة وقاضي التحقيق والمحكمة الحق يأمرو بإرجاع المحضون، إنذار المعتدي، منع بيع الأموال المشتركة، الإيواء، منع الاتصال ولا القرب من الضحية، وجلسة سرية.',fr:'Permet au parquet, juge d’instruction et tribunal d’ordonner des mesures immédiates : retour de l’enfant, avertissement, interdiction de contact/d’approche, hébergement et huis clos.'},
+ {ref:'الفصل 323-1 · القانون الجنائي',cat:'خرق تدابير الحماية',ar:'يُعاقب بالحبس من ستة أشهر إلى سنتين وغرامة كل من خرق تدبير المنع من الاتصال بالضحية أو الاقتراب منها أو التواصل معها بأي وسيلة.',dr:'الحبس من 6 شهور لعامين وغرامة للي خرق قرار منع الاتصال بالضحية ولا القرب منها.',fr:'Emprisonnement de 6 mois à 2 ans et amende pour violation de l’interdiction de contacter ou d’approcher la victime.'}
+];
+
 var B1_BY_TYPE={
- 0:['ابتعدي فوراً إلى مكان آمن. إذا تعرضتِ لاعتداء جسدي أو جنسي، توجهي مباشرة إلى مستعجلات المستشفى العمومي لإجراء الفحص الطبي والحصول على شهادة طبية أولية قبل زوال الآثار.','بعدي دابا لبلاصة آمنة. إلا تعرضتي لاعتداء جسدي ولا جنسي، سيري نيشان لمستعجلات السبيطار العمومي باش يديرو لك الفحص الطبي ويعطيوك شهادة طبية أولية قبل ما يمشيو الآثار.','Mettez-vous immédiatement à l’abri. En cas d’agression physique ou sexuelle, rendez-vous aux urgences de l’hôpital public pour un examen médical et un certificat médical initial avant la disparition des traces.'],
- 1:['ابتعدي عن مصدر التهديد أو الإكراه وأخبري شخصا تثقين به. دوّني تواريخ وأوقات التهديدات أو الإهانات بدقة.','بعدي على مصدر التهديد ولا الإكراه وعلمي شي واحد كتثقي فيه. قيدي التواريخ والأوقات ديال التهديد ولا السب بدقة.','Éloignez-vous de la source de menace ou de contrainte et prévenez une personne de confiance. Notez précisément les dates et heures des faits.'],
- 2:['لا توقّعي على أي تنازل تحت الضغط. إذا طُردتِ من بيت الزوجية، اطلبي فوراً تدخل الشرطة القضائية أو الدرك الملكي لمعاينة حالة الطرد.','ما تسني على حتى تنازل تحت الضغط. إلا تطردتي من بيت الزوجية، طلبي دابا تدخل البوليس ولا الجندرمة باش يعاينو حالة الطرد.','Ne signez aucune renonciation sous la contrainte. En cas d’expulsion du domicile conjugal, demandez immédiatement l’intervention de la police ou de la gendarmerie pour constater l’expulsion.'],
- 3:['لا تمسحي الرسائل ولا الصور ولا التعليقات، ولا تحظري الحساب فوراً حتى توثّقيها بلقطات شاشة (Screenshots) واضحة تُظهر الرابط والتاريخ والرقم أو اسم الحساب.','ما تمسحيش الميساجات ولا التصاور ولا التعليقات، وما تبلوكيش الحساب دابا حتى تصوريهم (Screenshots) ويبان فيهم الليان والتاريخ والنمرة ولا سمية الحساب.','N’effacez ni messages, ni images, ni commentaires, et ne bloquez pas immédiatement le compte avant d’avoir pris des captures d’écran montrant le lien, la date et le numéro ou identifiant.'],
- 4:['ابتعدي إلى مكان آمن وأخبري شخصا تثقين به. يمكنك التوجه مباشرة إلى أقرب خلية للتكفل لمساعدتك في تكييف وضعيتك وتحديد المسطرة المناسبة.','بعدي لبلاصة آمنة وعلمي شي واحد كتثقي فيه. تقدري تمشي نيشان لأقرب خلية للتكفل باش يعاونوك تحددي وضعيتك والمسطرة المناسبة.','Mettez-vous à l’abri et prévenez une personne de confiance. Vous pouvez vous adresser directement à la cellule de prise en charge la plus proche pour vous orienter.']
+ 0:[
+  'ابتعدي فوراً إلى مكان آمن. إذا تعرضتِ لضرب أو جرح، توجهي مباشرة إلى مستعجلات المستشفى العمومي لإجراء الفحص الطبي والحصول على شهادة طبية أولية توثق الإصابات ومدة العجز.',
+  'بعدي دابا لبلاصة آمنة. إلا تعرضتي للضرب ولا الجرح، سيري نيشان لمستعجلات السبيطار العمومي باش يديرو لك الفحص الطبي ويعطيوك شهادة طبية أولية كتبين الإصابات ومدة العجز.',
+  'Mettez-vous immédiatement à l’abri. En cas de coups ou blessures, rendez-vous aux urgences de l’hôpital public pour un certificat médical initial constatant les lésions et l’incapacité.'
+ ],
+ 1:[
+  'توجهي فوراً إلى مستعجلات المستشفى العمومي لإجراء الفحص الطبي الشرعي وأخذ العلاجات الوقائية الضرورية (دون غسل الملابس أو محو الآثار قبل الفحص إن أمكن) لحفظ الأدلة البيولوجية والطبية.',
+  'سيري دابا لمستعجلات السبيطار العمومي باش يديرو لك الفحص الطبي ويعطيوك الدوا الوقائي الضروري (بلا ما تغسلي الحوايج ولا تمسحي الآثار قبل الفحص إلا أمكن) باش تحافظي على الأدلة الطبية.',
+  'Rendez-vous immédiatement aux urgences de l’hôpital public pour un examen médico-légal et les soins préventifs nécessaires (sans laver les vêtements avant l’examen si possible).'
+ ],
+ 2:[
+  'ابتعدي عن مصدر التهديد أو الإكراه وأخبري شخصاً تثقين به. دوّني تواريخ وأوقات التهديدات أو الإهانات أو المراقبة بدقة واحتفظي بأي رسالة مكتوبة أو صوتية.',
+  'بعدي على مصدر التهديد ولا الإكراه وعلمي شي واحد كتثقي فيه. قيدي التواريخ والأوقات ديال التهديد ولا السب ولا المراقبة بدقة واحتفظي بأي ميساج ولا أوديو.',
+  'Éloignez-vous de la source de menace ou de contrainte et prévenez une personne de confiance. Notez précisément les dates et heures des faits et conservez tout message.'
+ ],
+ 3:[
+  'لا توقّعي على أي تنازل تحت الضغط. إذا طُردتِ من بيت الزوجية، اطلبي فوراً تدخل الشرطة القضائية أو الدرك الملكي (الجدارمية) لمعاينة الطرد وتحرير محضر رسمي.',
+  'ما تسني على حتى تنازل تحت الضغط. إلا تطردتي من بيت الزوجية، طلبي دابا تدخل البوليس ولا الجدارمية باش يعاينو الطرد ويديرو محضر رسمي.',
+  'Ne signez aucune renonciation sous la contrainte. En cas d’expulsion du domicile conjugal, demandez l’intervention de la police ou de la gendarmerie pour constater l’expulsion.'
+ ],
+ 4:[
+  'لا تحذفي الرسائل أو الصور أو الحسابات المسيئة، ولا تحظري المرسل قبل حفظ الأدلة الكاملة بوضوح. وإذا كان يبتزكِ، توقفي فوراً عن إرسال أي أموال أو صور.',
+  'ما تمسحيش الميساجات ولا التصاور ولا الحسابات، وما تبلوكيش قبل ما تحفظي الأدلة كاملة. وإلا كان كيبتزك، حبسي دابا أي صيفطان ديال الفلوس ولا التصاور.',
+  'Ne supprimez ni messages ni images et ne bloquez pas avant d’avoir sauvegardé les preuves. En cas de chantage, cessez tout versement ou envoi.'
+ ]
+};
+
+var B1_MORE={
+ 0:[
+  'الحصول السريع على الشهادة الطبية الأولية قبل زوال الآثار يسهّل إثبات الضرر وتحديد العقوبة المناسبة أمام النيابة العامة والمحكمة وفق الفصل 404 من القانون الجنائي.',
+  'الشهادة الطبية الأولية قبل ما يمشيو الآثار كتعاون بزاف فإثبات الضرر وتحديد العقوبة المناسبة قدام المحكمة حسب الفصل 404 من القانون الجنائي.',
+  'Un certificat médical initial établi rapidement appuie la preuve et l’application des sanctions prévues à l’article 404 du Code pénal.'
+ ],
+ 1:[
+  'الاعتداءات الجنسية والاغتصاب والتحرش جرائم خطيرة يعاقب عليها القانون بعقوبات سجنية مشددة (الفصول 486-488 و 503-1-1). الفحص الطبي الفوري يحمي صحتك ويثبت الواقعة.',
+  'الاعتداءات الجنسية والاغتصاب والتحرش جرائم خطيرة كيعاقب عليها القانون بعقوبات سجنية مغلضة (الفصول 486-488 و 503-1-1). الفحص الطبي الفوري كيحمي صحتك وكيثبت الواقعة.',
+  'Les agressions sexuelles, le viol et le harcèlement sont sévèrement réprimés (art. 486-488 et 503-1-1). L’examen médical immédiat protège votre santé et établit les faits.'
+ ],
+ 2:[
+  'العنف النفسي والإكراه على الزواج والتهديد أفعال مجرّمة قانوناً حتى دون آثار جسدية ظاهرة. تدوين الوقائع وشهادة الشهود يعززان ملفك أمام النيابة العامة.',
+  'العنف النفسي والإكراه على الزواج والتهديد أفعال كيعاقب عليها القانون وخا ما يكونش أثر جسدي باين. تقييد الوقائع وشهادة الشهود كيقوّيو ملفك قدام النيابة العامة.',
+  'La violence psychologique, la contrainte au mariage et les menaces sont punies par la loi même sans trace physique visible.'
+ ],
+ 3:[
+  'طرد الزوجة من بيت الزوجية أو تبديد الأموال للتهرب من النفقة جرائم يعاقب عليها بالحبس والغرامة (الفصلان 480-1 و 526-1)، فضلاً عن حقك في المطالبة بالنفقة والسكن أمام قضاء الأسرة.',
+  'طرد الزوجة من بيت الزوجية ولا بيع الأملاك باش يتهرب من النفقة جرائم كيعاقب عليها القانون بالحبس والغرامة (الفصلان 480-1 و 526-1)، زيادة على حقك فالنفقة والسكن.',
+  'L’expulsion du domicile conjugal et la dissipation de biens sont punies d’emprisonnement et d’amende (art. 480-1 et 526-1), outre vos droits devant le juge de la famille.'
+ ],
+ 4:[
+  'المس بالحياة الخاصة ونشر الصور دون موافقة أو الابتزاز للتشهير أو طلب المال جرائم رقمية معاقب عليها بالحبس حتى 5 سنوات (الفصول 447-1 إلى 447-3 والفصل 538).',
+  'المس بالحياة الخاصة ونشر التصاور بلا موافقة ولا الابتزاز بالتشهير ولا طلب الفلوس جرائم رقمية كيعاقب عليها القانون بالحبس حتى لـ 5 سنين (الفصول 447-1 لـ 447-3 والفصل 538).',
+  'L’atteinte à la vie privée, la diffusion sans consentement et le chantage numérique sont punis jusqu’à 5 ans d’emprisonnement (art. 447-1 à 447-3 et art. 538).'
+ ]
 };
 
 var WHERE_BY_TYPE={
- 0:['خلية التكفل بالنساء بالمستشفى العمومي (للعلاج والشهادة الطبية) + خلية التكفل بالمحكمة الابتدائية (نائب وكيل الملك) أو مصالح الأمن الوطني / الدرك الملكي (المادة 10 من القانون 103.13).','خلية التكفل بالنساء فالسبيطار العمومي (للعلاج والشهادة الطبية) + خلية التكفل فالمحكمة الابتدائية (نائب وكيل الملك) ولا البوليس / الجندرمة (المادة 10 من القانون 103.13).','Cellule de prise en charge à l’hôpital public (soins et certificat médical) + cellule du tribunal de première instance (substitut du procureur) ou Police / Gendarmerie (art. 10, loi 103.13).'],
- 1:['خلية التكفل بالمحكمة الابتدائية (تضم نائب وكيل الملك ومساعداً اجتماعياً) لتقديم شكاية وطلب تدابير الحماية، أو مصالح الشرطة / الدرك الملكي.','خلية التكفل فالمحكمة الابتدائية (فيها نائب وكيل الملك ومساعد اجتماعي) باش تقدمي شكاية وتطلبي تدابير الحماية، ولا مصالح البوليس / الجندرمة.','Cellule de prise en charge du tribunal de première instance (substitut du procureur et assistant social) pour déposer plainte et demander des mesures de protection, ou Police / Gendarmerie.'],
- 2:['خلية التكفل بالمحكمة الابتدائية (للشكاية الجنائية بطرد الزوجة أو تبديد الأموال) + قسم قضاء الأسرة بالمحكمة الابتدائية (للمطالبة بالنفقة أو الرجوع لبيت الزوجية).','خلية التكفل فالمحكمة الابتدائية (للشكاية بطرد الزوجة ولا تبديد الفلوس) + قسم قضاء الأسرة فالمحكمة الابتدائية (باش تطلبي النفقة ولا الرجوع لبيت الزوجية).','Cellule de prise en charge du tribunal de première instance (plainte pénale pour expulsion ou dissipation de biens) + section de la justice de la famille (pension alimentaire ou réintégration du domicile conjugal).'],
- 3:['خلية التكفل بالمحكمة الابتدائية (النيابة العامة المختصة بالجرائم الرقمية) أو فرقة محاربة الجريمة المعلوماتية بالأمن الوطني / الدرك الملكي، مع الإدلاء بالأدلة الرقمية المحفوظة.','خلية التكفل فالمحكمة الابتدائية (النيابة العامة المختصة فالجرائم الرقمية) ولا فرقة محاربة الجريمة المعلوماتية فالبوليس / الجندرمة، مع تقديم الأدلة الرقمية المحفوظة.','Cellule de prise en charge du tribunal de première instance (parquet compétent en cybercriminalité) ou brigade de lutte contre la cybercriminalité de la Police / Gendarmerie, avec les preuves numériques conservées.'],
- 4:['خلايا التكفل موجودة في كل محكمة ابتدائية ومحكمة استئناف، وفي المستشفيات ومصالح العدل والصحة والشباب والمرأة والأمن الوطني والدرك الملكي (المادة 10). ابدئي بأقرب خلية في المحكمة الابتدائية.','خلايا التكفل كاينين فكل محكمة ابتدائية ومحكمة استئناف، وفالسبيطارات ومصالح العدل والصحة والشباب والمرأة والبوليس والجندرمة (المادة 10). بداي بأقرب خلية فالمحكمة الابتدائية.','Des cellules de prise en charge existent dans chaque tribunal de première instance et cour d’appel, les hôpitaux, les services de la justice, de la santé, de la jeunesse et de la femme, la Police et la Gendarmerie (art. 10). Commencez par celle du tribunal de première instance.']
+ 0:[
+  '🏥 مستعجلات المستشفى العمومي (للفحص والشهادة الطبية) + ⚖️ خلية الاستقبال والتوجيه للنساء والأطفال بالمحكمة أو الشرطة / الدرك الملكي (الجدارمية).',
+  '🏥 مستعجلات السبيطار العمومي (للفحص والشهادة الطبية) + ⚖️ خلية الاستقبال والتوجيه للنساء والأطفال فالمحكمة ولا البوليس / الجدارمية.',
+  '🏥 Urgences de l’hôpital public (certificat médical) + ⚖️ cellule d’accueil/orientation au tribunal ou Police / Gendarmerie.'
+ ],
+ 1:[
+  '🏥 مصلحة الفحص الطبي الشرعي / المستعجلات بالمستشفى العمومي + ⚖️ الوكيل العام للملك أو وكيل الملك (خلية التكفل بالنساء والأطفال) أو الشرطة القضائية / الدرك الملكي (الجدارمية).',
+  '🏥 مصلحة الفحص الطبي / المستعجلات فالسبيطار العمومي + ⚖️ الوكيل العام للملك ولا وكيل الملك (خلية التكفل بالنساء والأطفال) ولا البوليس / الجدارمية.',
+  '🏥 Service médico-légal / urgences de l’hôpital public + ⚖️ Parquet (cellule femmes et enfants) ou Police judiciaire / Gendarmerie.'
+ ],
+ 2:[
+  '⚖️ خلية الاستقبال والتوجيه بالمحكمة الابتدائية (النيابة العامة والمساعدة الاجتماعية) لتقديم شكاية وطلب تدابير الحماية، أو الشرطة / الدرك الملكي (الجدارمية).',
+  '⚖️ خلية الاستقبال والتوجيه فالمحكمة الابتدائية (النيابة العامة والمساعدة الاجتماعية) باش تقدمي شكاية وتطلبي تدابير الحماية، ولا البوليس / الجدارمية.',
+  '⚖️ Cellule d’accueil et d’orientation du tribunal (parquet et assistance sociale) pour plainte et protection, ou Police / Gendarmerie.'
+ ],
+ 3:[
+  '⚖️ خلية الاستقبال والتوجيه بالمحكمة (للشكاية الزجرية حول الطرد أو تبديد الأموال) + قسم قضاء الأسرة (لدعوى النفقة والرجوع لبيت الزوجية).',
+  '⚖️ خلية الاستقبال والتوجيه فالمحكمة (للشكاية الزجرية ديال الطرد ولا تبديد الفلوس) + قسم قضاء الأسرة (لدعوى النفقة والرجوع لبيت الزوجية).',
+  '⚖️ Cellule d’orientation au tribunal (plainte pénale pour expulsion/dissipation) + section de la justice de la famille (pension et domicile).'
+ ],
+ 4:[
+  '⚖️ النيابة العامة بالمحكمة الابتدائية أو الفرقة المختصة بالجرائم المعلوماتية بالأمن الوطني / الدرك الملكي (الجدارمية) مع تقديم الأدلة الرقمية.',
+  '⚖️ النيابة العامة فالمحكمة الابتدائية ولا الفرقة المختصة بالجرائم المعلوماتية فالبوليس / الجدارمية مع تقديم الأدلة الرقمية.',
+  '⚖️ Parquet du tribunal de première instance ou brigade cybercriminalité de la Police / Gendarmerie avec les preuves numériques.'
+ ]
 };
 
-function getLawCards(ty, ag){
+function getLawCards(ty, ag, digExt){
  var out=[];
  var has0=ty.indexOf(0)>-1, has1=ty.indexOf(1)>-1, has2=ty.indexOf(2)>-1, has3=ty.indexOf(3)>-1, has4=ty.indexOf(4)>-1;
 
  if(has0){
-  if(ag===0){
+  if(ag===0||ag===1){
    out.push([
-    'العنف الجسدي من الزوج أو الخطيب أو المطلق (ظرف تشديد - الفصل 404): تُشدَّد عقوبة الضرب والجرح لتصبح من سنة إلى 3 سنوات حبساً وغرامة من 2,000 إلى 10,000 درهم إذا لم يتجاوز العجز 20 يوماً، وتصل من سنتين إلى 5 سنوات حبساً إذا تجاوز العجز 20 يوماً.',
-    'العنف الجسدي من الراجل ولا الخطيب ولا المطلق (ظرف تشديد - الفصل 404): العقوبة كتغلاض وكتولي من عام لـ 3 سنين حبس وغرامة من 2,000 لـ 10,000 درهم إلا كان العجز قل من 20 يوم، ومن عامين لـ 5 سنين حبس إلا فات العجز 20 يوم.',
-    'Violence physique par l’époux, fiancé ou ex-conjoint (circonstance aggravante - art. 404) : 1 à 3 ans de prison et 2 000 à 10 000 DH d’amende si l’incapacité ≤ 20 jours, et 2 à 5 ans si l’incapacité > 20 jours.'
-   ]);
-  }else if(ag===1){
-   out.push([
-    'العنف الجسدي أو الجنسي من أحد أفراد العائلة أو الأصول أو من له سلطة/ولاية: تُشدَّد عقوبة الإيذاء (الفصل 404: من سنة إلى 5 سنوات حسب مدة العجز). وفي التحرش الجنسي من أحد الأصول أو المحارم أو من له ولاية أو سلطة، تصل العقوبة إلى السجن من 3 إلى 5 سنوات وغرامة من 5,000 إلى 50,000 درهم (الفصل 503-1-2).',
-    'العنف الجسدي ولا الجنسي من واحد من العائلة ولا الأصول ولا عندو سلطة: كتغلاض عقوبة الإيذاء (الفصل 404: من عام لـ 5 سنين على حساب مدة العجز). وفالتحرش الجنسي من الأصول ولا المحارم ولا اللي عندو سلطة، العقوبة كتوصل من 3 لـ 5 سنين حبس وغرامة من 5,000 لـ 50,000 درهم (الفصل 503-1-2).',
-    'Violence physique ou sexuelle par un membre de la famille, ascendant ou personne ayant autorité : peine aggravée (art. 404 : 1 à 5 ans selon l’incapacité). En cas de harcèlement sexuel par un ascendant, un mahram ou une personne ayant autorité : 3 à 5 ans de prison et 5 000 à 50 000 DH d’amende (art. 503-1-2).'
-   ]);
-  }else if(ag===2){
-   out.push([
-    'التحرش الجنسي في محيط العمل (الفصل 503-1-1 و503-1-2): العقوبة الأساسية للتحرش هي من شهر إلى 6 أشهر حبساً وغرامة من 2,000 إلى 10,000 درهم، وتُضاعَف العقوبة إذا كان المعتدي زميلاً في العمل أو من المكلفين بحفظ النظام، وترتفع إلى 3 إلى 5 سنوات حبساً إذا كانت له سلطة فعلية على الضحية.',
-    'التحرش الجنسي فالخدمة (الفصل 503-1-1 و503-1-2): العقوبة الأساسية هي من شهر لـ 6 أشهر حبس وغرامة من 2,000 لـ 10,000 درهم، وكتضاعف إلا كان المعتدي زميل فالخدمة، وكتوصل من 3 لـ 5 سنين حبس إلا كانت عندو سلطة فعلية عليها.',
-    'Harcèlement sexuel au travail (art. 503-1-1 et 503-1-2) : peine de base de 1 à 6 mois de prison et 2 000 à 10 000 DH d’amende, doublée si l’auteur est un collègue de travail, et portée à 3 à 5 ans s’il exerce une autorité sur la victime.'
+    'الفصل 404 من مجموعة القانون الجنائي (العنف الجسدي الأسري/الزوجي): تشديد عقوبة الضرب والجرح العمدي بالحبس من سنة إلى 3 سنوات وغرامة إذا كان الفاعل زوجاً أو خطيباً أو طالقاً أو أحد الأصول، وتصل العقوبة إلى السجن إذا نتجت عاهة مستديمة.',
+    'الفصل 404 من القانون الجنائي (العنف الجسدي الأسري/الزوجي): تغليظ عقوبة الضرب والجرح العمدي بالحبس من عام لـ 3 سنين وغرامة إلا كان الفاعل راجل ولا خطيب ولا طالق ولا من العائلة، وكتوصل للسجن إلا بقات عاهة.',
+    'Art. 404 du Code pénal (violence physique conjugale/familiale) : peine aggravée de 1 à 3 ans d’emprisonnement et amende si l’auteur est conjoint, fiancé, ex-conjoint ou ascendant.'
    ]);
   }else{
    out.push([
-    'التحرش أو الاعتداء من شخص غريب (الفصل 503-1-1 و404): التحرش الجنسي في الفضاء العام يعاقب عليه بالحبس من شهر إلى 6 أشهر وغرامة من 2,000 إلى 10,000 درهم (أو بإحدى العقوبتين)، وتُشدَّد عقوبة الإيذاء ضد المرأة بسبب جنسها (الفصل 404).',
-    'التحرش ولا الاعتداء من واحد غريب (الفصل 503-1-1 و404): التحرش الجنسي فالزنقة ولا الفضاء العام عقوبتو الحبس من شهر لـ 6 أشهر وغرامة من 2,000 لـ 10,000 درهم، وكتغلاض عقوبة الإيذاء ضد المرأة بسبب جنسها (الفصل 404).',
-    'Harcèlement ou agression par un inconnu (art. 503-1-1 et 404) : le harcèlement sexuel dans l’espace public est puni de 1 à 6 mois de prison et 2 000 à 10 000 DH d’amende, et les violences contre une femme en raison de son sexe sont aggravées (art. 404).'
+    'الفصل 404 من مجموعة القانون الجنائي (الضرب والجرح ضد المرأة): تشديد العقوبة المقررة للإيذاء العمدي كلما ارتُكب ضد امرأة بسبب جنسها أو كانت حاملاً، بحسب مدة العجز البدني المثبتة في الشهادة الطبية.',
+    'الفصل 404 من القانون الجنائي (الضرب والجرح ضد المرأة): تغليظ العقوبة ديال الإيذاء العمدي إلا تدار ضد مرأة بسبب جنسها ولا كانت حامل، على حساب مدة العجز اللي فالشهادة الطبية.',
+    'Art. 404 du Code pénal (coups et blessures contre une femme) : aggravation des peines lorsque l’acte est commis contre une femme en raison de son sexe ou enceinte.'
    ]);
   }
  }
 
  if(has1){
-  if(ag===1){
-   out.push([
-    'الإكراه على الزواج والعنف النفسي داخل العائلة (الفصل 503-2-1): يعاقب بالحبس من 6 أشهر إلى سنة وغرامة من 10,000 إلى 30,000 درهم كل من أكره شخصاً على الزواج باستعمال العنف أو التهديد، وتُضاعَف العقوبة إذا ارتكب الفعل ضد قاصر أو امرأة في وضعية إعاقة أو من أحد الأصول.',
-    'الإكراه على الزواج والعنف النفسي فالعائلة (الفصل 503-2-1): الحبس من 6 أشهر لعام وغرامة من 10,000 لـ 30,000 درهم لأي واحد كيجبر شي حد على الزواج بالعنف ولا التهديد، وكتضاعف العقوبة إلا كانت الضحية قاصر ولا فوضعية إعاقة.',
-    'Contrainte au mariage et violence psychologique familiale (art. 503-2-1) : 6 mois à 1 an de prison et 10 000 à 30 000 DH d’amende pour contrainte au mariage par violence ou menace ; peine doublée si la victime est mineure ou en situation de handicap.'
-   ]);
-  }else{
-   out.push([
-    'السبّ والقذف والتهديد ضد المرأة (الفصلان 444-1 و444-2): السب الموجه للمرأة بسبب جنسها يعاقب عليه بغرامة من 12,000 إلى 60,000 درهم، والقذف الموجه لها بسبب جنسها يعاقب عليه بغرامة من 12,000 إلى 120,000 درهم.',
-    'السبّ والقذف والتهديد ضد المرأة (الفصلان 444-1 و444-2): سبّ المرأة بسبب جنسها عقوبتو غرامة من 12,000 لـ 60,000 درهم، والقذف بسبب جنسها عقوبتو غرامة من 12,000 لـ 120,000 درهم.',
-    'Injure, diffamation et menaces sexistes (art. 444-1 et 444-2) : l’injure commise contre une femme en raison de son sexe est punie d’une amende de 12 000 à 60 000 DH, et la diffamation d’une amende de 12 000 à 120 000 DH.'
-   ]);
-  }
+  var sexAg=(ag===0||ag===1||ag===2)?' وتُشدَّد العقوبة وتُضاعف لوجود علاقة زوجية أو قرابة أو سلطة أو علاقة عمل (الفصلان 488 و 503-1-2).':'';
+  var sexAgD=(ag===0||ag===1||ag===2)?' وكتغلاض العقوبة وكتضاعف حيت كاينة علاقة زوجية ولا قرابة ولا سلطة ولا خدمة (الفصلان 488 و 503-1-2).':'';
+  var sexAgF=(ag===0||ag===1||ag===2)?' Peine aggravée et doublée en raison du lien conjugal, familial, d’autorité ou professionnel (art. 488 et 503-1-2).':'';
+  out.push([
+   'الفصول 486 و 488 و 503-1-1 و 503-1-2 من القانون الجنائي (الاغتصاب والاعتداء والتحرش الجنسي): يُعاقب على الاغتصاب بالسجن من 5 إلى 10 سنوات (وترتفع من 10 إلى 20 سنة في حالات التشديد)، وعلى التحرش الجنسي وهتك العرض بالحبس والغرامة.'+sexAg,
+   'الفصول 486 و 488 و 503-1-1 و 503-1-2 من القانون الجنائي (الاغتصاب والاعتداء والتحرش الجنسي): الاغتصاب عقوبتو السجن من 5 لـ 10 سنين (وكتطلع من 10 لـ 20 عام فحالات التشديد)، والتحرش الجنسي وهتك العرض بالحبس والغرامة.'+sexAgD,
+   'Art. 486, 488, 503-1-1 et 503-1-2 du Code pénal (viol, agression et harcèlement sexuel) : réclusion de 5 à 10 ans (10 à 20 ans avec circonstances aggravantes) pour viol, et emprisonnement/amende pour harcèlement.'+sexAgF
+  ]);
  }
 
  if(has2){
-  if(ag===0){
+  if(ag===1){
    out.push([
-    'العنف الاقتصادي من الزوج (الفصلان 480-1 و526-1): طرد الزوجة من بيت الزوجية أو الامتناع عن إرجاعها إليه يعاقب عليه بالحبس من شهر إلى 3 أشهر وغرامة من 2,000 إلى 5,000 درهم (480-1). وتبديد الأموال أو تفويتها بسوء نية للإضرار بالزوج الآخر يعاقب عليه بالحبس من شهر إلى 6 أشهر وغرامة من 2,000 إلى 10,000 درهم (526-1).',
-    'العنف الاقتصادي من الراجل (الفصلان 480-1 و526-1): طرد الزوجة من بيت الزوجية ولا الامتناع على إرجاعها عقوبتو الحبس من شهر لـ 3 أشهر وغرامة من 2,000 لـ 5,000 درهم (480-1). وتبديد الفلوس ولا الأملاك بسوء نية عقوبتو الحبس من شهر لـ 6 أشهر وغرامة من 2,000 لـ 10,000 درهم (526-1).',
-    'Violence économique conjugale (art. 480-1 et 526-1) : l’expulsion du domicile conjugal ou le refus de réintégration est puni de 1 à 3 mois de prison et 2 000 à 5 000 DH d’amende (480-1). La dissipation de biens de mauvaise foi entre époux est punie de 1 à 6 mois et 2 000 à 10 000 DH (526-1).'
+    'الفصل 503-2-1 والفصلان 444-1 و 444-2 من القانون الجنائي (الإكراه على الزواج والعنف النفسي): تجريم الإكراه على الزواج باستعمال العنف أو التهديد بالحبس من 6 أشهر إلى سنة (وتُضاعف للمرأة والقاصرة وذوي الإعاقة)، وتجريم السب والقذف والتهديد.',
+    'الفصل 503-2-1 والفصلان 444-1 و 444-2 من القانون الجنائي (الإكراه على الزواج والعنف النفسي): تجريم الإكراه على الزواج بالعنف ولا التهديد بالحبس من 6 شهور لعام (وكتضاعف للمرأة والقاصرة وذوي الإعاقة)، وتجريم السب والقذف والتهديد.',
+    'Art. 503-2-1, 444-1 et 444-2 du Code pénal (contrainte au mariage et violence psychologique) : emprisonnement de 6 mois à 1 an (doublé pour femme, mineure ou handicap), injure et menaces.'
    ]);
   }else{
    out.push([
-    'الحرمان من الحقوق المالية أو الإكراه الاقتصادي (المادة 1 من القانون 103.13): يُعدّ عنفاً اقتصادياً كل فعل أو امتناع ذو طبيعة اقتصادية أو مالية يضر أو من شأنه الإضرار بالحقوق الاجتماعية أو الاقتصادية للمرأة، ويمكن المطالبة باسترجاع الحقوق أمام القضاء المختص.',
-    'الحرمان من الحقوق المالية ولا الإكراه الاقتصادي (المادة 1 من القانون 103.13): كيتعتبر عنف اقتصادي أي فعل ولا امتناع مالي كيضر بالحقوق الاجتماعية ولا الاقتصادية للمرأة، وتقدري تطالبي باسترجاع حقوقك قدام القضاء المختص.',
-    'Privation de droits financiers ou contrainte économique (art. 1, loi 103.13) : constitue une violence économique tout acte ou abstention portant atteinte aux droits sociaux ou économiques de la femme, ouvrant droit à recours devant la juridiction compétente.'
+    'الفصلان 444-1 و 444-2 والفصول 425-429 من القانون الجنائي (السب والقذف والتهديد والعنف النفسي): تجريم السب والقذف الموجه للمرأة بسبب جنسها، وتجريم التهديد بارتكاب اعتداء أو الإكراه المعنوي.',
+    'الفصلان 444-1 و 444-2 والفصول 425-429 من القانون الجنائي (السب والقذف والتهديد والعنف النفسي): تجريم السب والقذف ضد المرأة بسبب جنسها، وتجريم التهديد بالاعتداء ولا الضغط النفسي.',
+    'Art. 444-1, 444-2 et 425-429 du Code pénal (injure, diffamation, menaces et violence psychologique) : sanctions pénales pour atteintes morales et menaces.'
    ]);
   }
  }
 
  if(has3){
-  var extra=(ag===0||ag===1)?' وتُشدَّد العقوبة إلى الحبس من سنة إلى 5 سنوات وغرامة من 5,000 إلى 50,000 درهم إذا كان الفاعل زوجاً أو خطيباً أو مطلقاً أو أحد الأصول أو له ولاية/سلطة (الفصل 447-3).':'';
-  var extraD=(ag===0||ag===1)?' وكتغلاض العقوبة حتى لـ عام لـ 5 سنين حبس وغرامة من 5,000 لـ 50,000 درهم إلا كان الفاعل راجل ولا خطيب ولا مطلق ولا من الأصول ولا عندو سلطة (الفصل 447-3).':'';
-  var extraF=(ag===0||ag===1)?' La peine est portée de 1 à 5 ans de prison et 5 000 à 50 000 DH d’amende si l’auteur est le conjoint, fiancé, ex-conjoint, ascendant ou personne ayant autorité (art. 447-3).':'';
-  out.push([
-   'العنف الرقمي والمس بالحياة الخاصة (الفصول 447-1، 447-2، 447-3 و503-1-1): التقاط أو تسجيل أو بث أقوال أو صور خاصة دون موافقة يعاقب عليه بالحبس من 6 أشهر إلى 3 سنوات وغرامة من 2,000 إلى 20,000 درهم (447-1). ونشر تركيبات (مونتاج) أو ادعاءات كاذبة للمس بالحياة الخاصة أو التشهير يعاقب عليه بالحبس من سنة إلى 3 سنوات وغرامة من 2,000 إلى 20,000 درهم (447-2). كما يُعاقب على التحرش عبر الرسائل أو الصور أو التسجيلات (503-1-1).' + extra,
-   'العنف الرقمي والمس بالحياة الخاصة (الفصول 447-1، 447-2، 447-3 و503-1-1): تصوير ولا تسجيل ولا نشر كلام ولا تصاور خاصة بلا موافقة عقوبتو الحبس من 6 أشهر لـ 3 سنين وغرامة من 2,000 لـ 20,000 درهم (447-1). ونشر مونتاج ولا كذوب للتشهير عقوبتو الحبس من عام لـ 3 سنين وغرامة من 2,000 لـ 20,000 درهم (447-2)، والتحرش بالرسائل والتصاور كيدخل فالفصل 503-1-1.' + extraD,
-   'Violence numérique et atteinte à la vie privée (art. 447-1, 447-2, 447-3 et 503-1-1) : capter, enregistrer ou diffuser sans consentement des paroles ou images privées est puni de 6 mois à 3 ans de prison et 2 000 à 20 000 DH d’amende (447-1). La diffusion de montages ou fausses allégations est punie de 1 à 3 ans et 2 000 à 20 000 DH (447-2). Le harcèlement par messages ou images relève de l’art. 503-1-1.' + extraF
-  ]);
+  if(ag===0){
+   out.push([
+    'الفصل 480-1 والفصل 526-1 من القانون الجنائي ومدونة الأسرة (الطرد من بيت الزوجية والنفقة وتبديد الأموال): يعاقب بالحبس من شهر إلى 3 أشهر عن الطرد من بيت الزوجية، وبالحبس من شهر إلى 6 أشهر عن تبديد أو تفويت الأموال بسوء نية للإضرار بالزوجة والأبناء.',
+    'الفصل 480-1 والفصل 526-1 من القانون الجنائي ومدونة الأسرة (الطرد من بيت الزوجية والنفقة وتبديد الفلوس): الحبس من شهر لـ 3 شهور على الطرد من بيت الزوجية، والحبس من شهر لـ 6 شهور على بيع ولا تبديد الأملاك بسوء نية باش يضر الزوجة والولاد.',
+    'Art. 480-1 et 526-1 du Code pénal et Code de la famille : 1 à 3 mois d’emprisonnement pour expulsion du domicile conjugal, et 1 à 6 mois pour dissipation de biens de mauvaise foi.'
+   ]);
+  }else if(ag===2){
+   out.push([
+    'المادة 1 من القانون 103.13 ومدونة الشغل (العنف الاقتصادي في محيط العمل): تجريم كل فعل أو امتناع ذي طبيعة اقتصادية أو مالية يضر بالحقوق المهنية أو الأجرية أو الاجتماعية للمرأة العاملة.',
+    'المادة 1 من القانون 103.13 ومدونة الشغل (العنف الاقتصادي فالخدمة): تجريم كل فعل ولا امتناع مالي كيضر بالحقوق المهنية ولا الأجرية ولا الاجتماعية للمرأة العاملة.',
+    'Art. 1 de la loi 103.13 et Code du travail (violence économique au travail) : protection contre toute atteinte aux droits professionnels et financiers de la femme.'
+   ]);
+  }else{
+   out.push([
+    'المادة 1 من القانون رقم 103.13 (العنف الاقتصادي والمالي): اعتبار كل فعل أو امتناع ذي طبيعة اقتصادية أو مالية يضر بالحقوق الاجتماعية أو الاقتصادية للمرأة أو يحرمها من مواردها عنفاً يرتب المسؤولية القانونية.',
+    'المادة 1 من القانون رقم 103.13 (العنف الاقتصادي والمالي): اعتبار كل فعل ولا امتناع مالي كيضر بالحقوق الاجتماعية ولا الاقتصادية للمرأة ولا كيحرمها من رزقها عنفاً كيرتب المسؤولية القانونية.',
+    'Art. 1 de la loi n° 103.13 (violence économique) : qualification de tout acte ou abstention économique portant atteinte aux droits sociaux ou financiers de la femme.'
+   ]);
+  }
  }
 
- if(has4||!out.length){
+ if(has4){
+  var digAg=(ag===0||ag===1)?' وترتفع العقوبة من سنة إلى 5 سنوات لكون الفاعل زوجاً أو خطيباً أو طالقاً أو أحد الأصول (الفصل 447-3).':' وتشدد العقوبة لارتكاب الفعل ضد امرأة بسبب جنسها (الفصل 447-3).';
+  var digAgD=(ag===0||ag===1)?' وكتطلع العقوبة من عام لـ 5 سنين حيت الفاعل راجل ولا خطيب ولا طالق ولا من العائلة (الفصل 447-3).':' وكتغلاض العقوبة حيت تدار ضد مرأة بسبب جنسها (الفصل 447-3).';
+  var digAgF=(ag===0||ag===1)?' Peine portée de 1 à 5 ans car l’auteur est conjoint, fiancé, ex-conjoint ou ascendant (art. 447-3).':' Peine aggravée car commis contre une femme en raison de son sexe (art. 447-3).';
   out.push([
-   'التعريف القانوني الشامل (المادة 1 من القانون 103.13): يُقصد بالعنف ضد المرأة كل فعل مادي أو معنوي أو امتناع أساسه التمييز بسبب الجنس، يترتب عليه ضرر جسدي أو نفسي أو جنسي أو اقتصادي للمرأة. خلية التكفل بالمحكمة تساعدك على تكييف الوقائع قانونياً.',
-   'التعريف القانوني الشامل (المادة 1 من القانون 103.13): العنف ضد المرأة هو كل فعل مادي ولا معنوي ولا امتناع مبني على التمييز بسبب الجنس، وكينتج عليه ضرر جسدي ولا نفسي ولا جنسي ولا اقتصادي. خلية التكفل فالمحكمة كتعاونك تحددي التكييف القانوني.',
-   'Définition légale générale (art. 1, loi 103.13) : la violence à l’égard des femmes désigne tout acte matériel ou moral ou abstention fondé sur la discrimination en raison du sexe, entraînant un préjudice corporel, psychologique, sexuel ou économique. La cellule du tribunal vous aide à qualifier les faits.'
+   'الفصول 447-1 و 447-2 و 447-3 من القانون الجنائي (العنف الرقمي والمس بالحياة الخاصة): تجريم التقاط أو تسجيل أو بث أقوال أو صور خاصة دون موافقة، ونشر تركيبات أو ادعاءات للتشهير.'+digAg,
+   'الفصول 447-1 و 447-2 و 447-3 من القانون الجنائي (العنف الرقمي والمس بالحياة الخاصة): تجريم تصوير ولا تسجيل ولا نشر كلام ولا تصاور خاصة بلا موافقة، ولا نشر مونتاج للتشهير.'+digAgD,
+   'Art. 447-1, 447-2 et 447-3 du Code pénal (violence numérique et vie privée) : captation ou diffusion sans consentement d’images/paroles privées et montages diffamatoires.'+digAgF
+  ]);
+  if(digExt===1){
+   out.push([
+    'الفصل 538 من مجموعة القانون الجنائي (الابتزاز والتهديد بنشر صور أو أسرار): يُعاقب بالحبس من سنة إلى 5 سنوات وغرامة كل من هدد بإفشاء أو نشر صور أو معطيات خاصة للحصول على مبلغ مالي أو منفعة أو إكراه الضحية.',
+    'الفصل 538 من القانون الجنائي (الابتزاز والتهديد بنشر تصاور ولا أسرار): الحبس من عام لـ 5 سنين وغرامة للي هدد بنشر تصاور ولا معطيات خاصة باش ياخد فلوس ولا منفعة ولا يضغط على الضحية.',
+    'Art. 538 du Code pénal (chantage et extorsion) : emprisonnement de 1 à 5 ans et amende pour menace de divulgation d’images ou secrets afin d’obtenir un avantage ou contraindre la victime.'
+   ]);
+  }
+ }
+
+ if(!out.length){
+  out.push([
+   'المادة 1 والمادة 10 من القانون رقم 103.13: ضمان الحماية القانونية والتوجيه عبر خلايا التكفل بالنساء بالمحاكم والمصالح المختصة.',
+   'المادة 1 والمادة 10 من القانون رقم 103.13: ضمان الحماية القانونية والتوجيه عبر خلايا التكفل بالنساء فالمحاكم والمصالح المختصة.',
+   'Art. 1 et 10 de la loi n° 103.13 : protection juridique et orientation via les cellules dédiées auprès des tribunaux.'
   ]);
  }
  return out;
@@ -192,160 +469,421 @@ function getChecklist(ty, ag){
  var has0=ty.indexOf(0)>-1, has1=ty.indexOf(1)>-1, has2=ty.indexOf(2)>-1, has3=ty.indexOf(3)>-1, has4=ty.indexOf(4)>-1;
 
  if(has0){
-  list.push(['شهادة طبية أولية من مستشفى عمومي تثبت مدة العجز البدني أو الآثار (ضرورية لإثبات الاعتداء الجسدي أو الجنسي).','شهادة طبية أولية من سبيطار عمومي كتبين مدة العجز ولا الآثار (ضرورية لإثبات الاعتداء الجسدي ولا الجنسي).','Certificat médical initial délivré par un hôpital public précisant la durée d’incapacité ou les traces.']);
-  list.push(['صور واضحة للإصابات أو الملابس الممزقة مؤرخة إن وُجدت، مع أسماء الشهود وأرقام هواتفهم.','تصاور واضحين للإصابات ولا الحوايج المقطعة بالتاريخ إلا كانو، مع سميات الشهود ونوامر التيليفون ديالهم.','Photos datées des blessures ou vêtements déchirés le cas échéant, avec noms et téléphones des témoins.']);
+  list.push(['🩺 شهادة طبية أولية من مستشفى عمومي توضح طبيعة الإصابات ومدة العجز البدني.','🩺 شهادة طبية أولية من سبيطار عمومي كتبين طبيعة الإصابات ومدة العجز البدني.','🩺 Certificat médical initial d’un hôpital public précisant les lésions et la durée d’incapacité.']);
+  list.push(['📸 صور مؤرخة للآثار المادية إن وُجدت، مع أسماء الشهود ووسائل التواصل معهم.','📸 تصاور بالتاريخ للآثار المادية إلا كانت، مع سميات الشهود وطرق التواصل معاهم.','📸 Photos datées des traces matérielles le cas échéant, avec coordonnées des témoins.']);
  }
  if(has1){
-  list.push(['تسجيل تواريخ وأوقات وقائع التهديد أو السب أو الإكراه، وأسماء الشهود الذين عاينوا ذلك.','تقييد التواريخ والأوقات ديال التهديد ولا السب ولا الإكراه، وسميات الشهود اللي حضرو.','Relevé daté des faits de menace, d’injure ou de contrainte, avec les coordonnées des témoins.']);
+  list.push(['🩺 شهادة طبية أو تقرير طبي شرعي من مستشفى عمومي + الاحتفاظ بالملابس أو أي أثر مادي دون غسل قبل الفحص.','🩺 شهادة طبية ولا تقرير طبي من سبيطار عمومي + الاحتفاظ بالحوايج ولا أي أثر مادي بلا غسيل قبل الفحص.','🩺 Certificat médico-légal d’un hôpital public + conservation des vêtements/traces sans lavage avant examen.']);
  }
  if(has2){
-  if(ag===0){
-   list.push(['نسخة من عقد الزواج + بطاقة التعريف الوطنية + عقود ازدياد الأطفال (إن وُجدوا).','نسخة من عقد الزواج + لاكارط ناسيونال + عقود ازدياد الدراري (إلا كانو).','Copie de l’acte de mariage + CIN + actes de naissance des enfants (le cas échéant).']);
-   list.push(['محضر معاينة الطرد من بيت الزوجية (منجز من الشرطة/الدرك أو مفوض قضائي) أو نسخ من أحكام النفقة غير المنفذة.','محضر معاينة الطرد من بيت الزوجية (مديور عند البوليس/الجندرمة ولا مفوض قضائي) ولا نسخ من أحكام النفقة اللي ما تنفذاتش.','Procès-verbal de constat d’expulsion du domicile conjugal (police/gendarmerie ou commissaire de justice) ou copies des jugements de pension non exécutés.']);
-  }
-  list.push(['وثائق إثبات الذمة المالية أو الملكية: كشوف بنكية، عقود، فواتير أو تحويلات تثبت تبديد الأموال أو الحرمان المالي.','وثائق إثبات الفلوس ولا الملكية: كشوفات بنكية، عقود، فواتير ولا تحويلات كتبين تبديد الفلوس ولا الحرمان المالي.','Justificatifs financiers ou de propriété : relevés bancaires, contrats, factures ou virements prouvant la dissipation ou la privation financière.']);
+  list.push(['📝 مذكرة منظمة بالتواريخ والأوقات وطبيعة الوقائع النفسية أو التهديدية أو الإكراه، وأسماء الشهود إن وُجدوا.','📝 تقييد منظم للتواريخ والأوقات ونوع الوقائع النفسية ولا التهديد ولا الإكراه، وسميات الشهود إلا كانو.','📝 Relevé chronologique des faits psychologiques, menaces ou contraintes, avec témoins éventuels.']);
  }
  if(has3){
-  list.push(['لقطات شاشة (Screenshots) واضحة للرسائل أو الصور أو المنشورات المسيئة تُظهر التاريخ، اسم الحساب/الرقم، والرابط (URL).','كابتور إيكرون (Screenshots) واضحين للميساجات ولا التصاور ولا المنشورات كيبان فيهم التاريخ، سمية الحساب/النمرة، والليان (URL).','Captures d’écran claires des messages, images ou publications montrant la date, l’identifiant/numéro et le lien (URL).']);
-  list.push(['الاحتفاظ بالهاتف أو الحاسوب والمحادثات الأصلية دون حذف الرسائل (لإجراء الخبرة التقنية عند الاقتضاء).','الاحتفاظ بالتيليفون ولا البيسي والمحادثات الأصلية بلا ما تمسحي الميساجات (باش تدار الخبرة التقنية إلا احتاجتها المحكمة).','Conservation du téléphone/ordinateur et des messages originaux sans suppression (en vue d’une expertise technique).']);
+  if(ag===0){
+   list.push(['📄 نسخة من عقد الزواج + بطاقة التعريف الوطنية + عقود ازدياد الأطفال إن وُجدوا.','📄 نسخة من عقد الزواج + لاكارط ناسيونال + عقود ازدياد الدراري إلا كانو.','📄 Copie de l’acte de mariage + CIN + actes de naissance des enfants le cas échéant.']);
+   list.push(['📄 محضر معاينة الطرد من بيت الزوجية (منجز من الشرطة/الدرك الملكي الجدارمية أو مفوض قضائي).','📄 محضر معاينة الطرد من بيت الزوجية (مديور عند البوليس/الجدارمية ولا مفوض قضائي).','📄 Procès-verbal de constat d’expulsion du domicile conjugal (police/gendarmerie ou commissaire de justice).']);
+  }
+  list.push(['💳 وثائق أو كشوفات مالية تُبرز الحرمان المالي أو تبديد الأموال موضوع النزاع.','💳 وثائق ولا كشوفات مالية كتبين الحرمان المالي ولا بيع الأملاك موضوع النزاع.','💳 Justificatifs financiers illustrant la privation ou la dissipation des biens en cause.']);
  }
- if(has4||!list.length){
-  list.push(['بطاقة التعريف الوطنية وأي وثيقة أو رسالة أو شهادة مرتبطة بالواقعة لعرضها على المساعد الاجتماعي أو نائب وكيل الملك بخلية التكفل.','لاكارط ناسيونال وأي وثيقة ولا ميساج ولا شهادة عندها علاقة بالواقعة باش تعرضيها على المساعد الاجتماعي ولا نائب وكيل الملك فخلية التكفل.','Carte nationale d’identité et tout document, message ou témoignage lié aux faits à présenter à la cellule de prise en charge.']);
+ if(has4){
+  list.push(['📱 لقطات شاشة واضحة تُظهر التاريخ، اسم الحساب أو الرقم، والرابط (URL) دون اقتطاع للبيانات الأساسية.','📱 كابتور إيكرون واضحين كيبانو فيهم التاريخ، سمية الحساب ولا النمرة، والليان (URL) بلا ما يتقطعو المعطيات المهمة.','📱 Captures d’écran claires montrant la date, l’identifiant/numéro et l’URL sans masquer les repères essentiels.']);
+  list.push(['🔐 الاحتفاظ بالجهاز والمحادثات الأصلية (ورسائل الابتزاز أو التهديد) دون حذفها قبل عرضها على النيابة العامة أو الشرطة.','🔐 الاحتفاظ بالتيليفون والمحادثات الأصلية (وميساجات الابتزاز ولا التهديد) بلا ما يتمسحو قبل عرضها على النيابة العامة ولا البوليس.','🔐 Conservation du terminal et des échanges originaux (messages de chantage/menace) sans suppression.']);
+ }
+ if(!list.length){
+  list.push(['🪪 بطاقة التعريف الوطنية وأي وثيقة أو معطى مرتبط بالوقائع لعرضه على خلية التوجيه/الاستقبال.','🪪 لاكارط ناسيونال وأي وثيقة ولا معطى عندو علاقة بالوقائع باش يتعرض على خلية التوجيه/الاستقبال.','🪪 Carte nationale d’identité et tout élément lié aux faits à présenter à la cellule d’orientation.']);
  }
  return list;
 }
 
 var B4=[
-['تدابير حماية فورية (المادة 82-5-2 من المسطرة الجنائية): يمكن لوكيل الملك أو قاضي التحقيق أو المحكمة الأمر فوراً بـ: إرجاع الطفل المحضون إلى مسكنه المحدد، إنذار المعتدي بعدم الاعتداء، منع التصرف في الأموال المشتركة، الإحالة على مستشفى للعلاج، أو الإيواء في مؤسسة اجتماعية برغبتك.','تدابير حماية فورية (المادة 82-5-2): وكيل الملك ولا قاضي التحقيق ولا المحكمة يقدرو يأمرو دابا بـ: رجوع الطفل المحضون لمسكنو المحدد، إنذار المعتدي باش ما يعاودش يعتدي، منع التصرف فالفلوس المشتركة، العلاج فسبيطار، ولا الإيواء فمؤسسة اجتماعية إلا بغيتي.','Mesures de protection immédiates (art. 82-5-2 CPP) : retour de l’enfant gardé à son logement, avertissement de l’auteur des menaces, interdiction de disposer des biens communs, soins hospitaliers ou accueil en établissement social si vous le souhaitez.'],
-['منع الاتصال بك أو الاقتراب منك (الفصلان 88-1 و88-3): يمكن الأمر بمنع المعتدي من الاتصال بك أو الاقتراب من مكان وجودك أثناء المتابعة، وبعد الحكم لمدة تصل إلى 5 سنوات. خرق هذا المنع جريمة مستقلة عقوبتها من 6 أشهر إلى سنتين حبساً (الفصل 323-1).','منع التواصل معك ولا القرب منك (الفصلان 88-1 و88-3): يقدرو يمنعو المعتدي يتصل بك ولا يقرب لبلاصتك أثناء المتابعة، ومن بعد الحكم حتى لـ 5 سنين. خرق هاد المنع جريمة عقوبتها من 6 أشهر لعامين حبس (الفصل 323-1).','Interdiction de contact ou d’approche (art. 88-1 et 88-3) : pendant les poursuites et jusqu’à 5 ans après condamnation. Violer cette interdiction est un délit puni de 6 mois à 2 ans de prison (art. 323-1).'],
-['السرية والجلسة المغلقة (المادة 302 والمادة 7): تُعقد الجلسة سرية ومغلقة بطلب منك حمايةً لخصوصيتك. ولا يمكن لأي جمعية أن تنتصب طرفاً مدنياً إلا بإذن كتابي صريح منك.','السرية والجلسة المغلقة (المادة 302 والمادة 7): الجلسة كتدار سرية ومغلقة بطلب منك حماية لخصوصيتك. وما تقدر حتى جمعية تدخل طرف مدني إلا بإذن كتابي صريح منك.','Audience à huis clos et confidentialité (art. 302 et art. 7) : audience à huis clos à votre demande. Aucune association ne peut se constituer partie civile sans votre autorisation écrite expresse.']
-];
-var B4A=['تنبيه خاص بالعلاقة الزوجية: في بعض الجرائم بين الزوجين (مثل طرد الزوجة من بيت الزوجية 480-1 أو تبديد الأموال 526-1)، تنازل الزوج المتضرر عن الشكاية يضع حداً للمتابعة الجنائية.','تنبيه خاص بالعلاقة الزوجية: فبعض الجرائم بين الزوجين (بحال طرد الزوجة من بيت الزوجية 480-1 ولا تبديد الفلوس 526-1)، تنازل الزوج المتضرر على الشكاية كيوقف المتابعة الجنائية.','Point spécifique aux conjoints : pour certains délits entre époux (expulsion du domicile 480-1, dissipation de biens 526-1), le retrait de la plainte par le conjoint lésé met fin aux poursuites.'];
-var SRC=[
-['القانون رقم 103.13 المتعلق بمحاربة العنف ضد النساء (ظهير شريف رقم 1.18.19 صادر في 22 فبراير 2018، الجريدة الرسمية عدد 6688 بتاريخ 5 يوليوز 2018).','القانون رقم 103.13 المتعلق بمحاربة العنف ضد النساء (ظهير 1.18.19 بتاريخ 22 فبراير 2018، الجريدة الرسمية عدد 6688 بتاريخ 5 يوليوز 2018).','Loi n° 103.13 relative à la lutte contre les violences faites aux femmes (Dahir n° 1.18.19 du 22 février 2018, BO n° 6688 du 5 juillet 2018).'],
-['مقتضيات مجموعة القانون الجنائي وقانون المسطرة الجنائية المعدّلة والمتمّمة بموجب القانون 103.13.','مقتضيات القانون الجنائي وقانون المسطرة الجنائية المعدّلة بموجب القانون 103.13.','Dispositions du Code pénal et du Code de procédure pénale modifiées et complétées par la loi 103.13.']
+ [
+  'تدابير حماية فورية (المادة 82-5-2 من قانون المسطرة الجنائية): إمكانية أمر النيابة العامة أو قاضي التحقيق أو المحكمة بتدابير حماية فورية بحسب الحالة (كإرجاع المحضون، أو الإنذار بعدم الاعتداء، أو منع التصرف في أموال مشتركة، أو الإحالة للعلاج، أو الإيواء بموافقة المعنية).',
+  'تدابير حماية فورية (المادة 82-5-2 من قانون المسطرة الجنائية): إمكانية أمر النيابة العامة ولا قاضي التحقيق ولا المحكمة بتدابير حماية فورية على حساب الحالة (بحال رجوع المحضون، ولا إنذار بعدم الاعتداء، ولا منع التصرف فالأموال المشتركة، ولا العلاج، ولا الإيواء بموافقتك).',
+  'Mesures de protection immédiates (art. 82-5-2 du Code de procédure pénale) : mesures ordonnées selon la situation (retour de l’enfant gardé, avertissement, interdiction de disposer de biens communs, soins ou accueil avec accord).'
+ ],
+ [
+  'منع الاتصال أو الاقتراب (المادة 88-1 والمادة 88-3 من قانون المسطرة الجنائية؛ والفصل 323-1 من مجموعة القانون الجنائي): إمكانية الأمر بمنع الاتصال أو الاقتراب أثناء المتابعة وبعد الحكم لمدة محددة قانوناً، وتجريم خرق هذا المنع بالحبس من 6 أشهر إلى سنتين.',
+  'منع الاتصال ولا القرب (المادة 88-1 والمادة 88-3 من قانون المسطرة الجنائية؛ والفصل 323-1 من القانون الجنائي): إمكانية منع الاتصال ولا القرب أثناء المتابعة ومن بعد الحكم لمدة محددة بالقانون، وخرق هاد المنع جريمة عقوبتها الحبس من 6 شهور لعامين.',
+  'Interdiction de contact ou d’approche (art. 88-1 et art. 88-3 du Code de procédure pénale ; art. 323-1 du Code pénal) : pendant les poursuites et après jugement, sanctionnée par 6 mois à 2 ans d’emprisonnement en cas de violation.'
+ ],
+ [
+  'السرية والجلسة المغلقة والولوج للعدالة (المادة 302 والمادة 7 من قانون المسطرة الجنائية؛ والقانون 103.13): إمكانية طلب عقد الجلسة بشكل سري أو مغلق لحماية الخصوصية، وتأطير مشاركة الجمعيات وفق الشروط القانونية.',
+  'السرية والجلسة المغلقة والوصول للعدالة (المادة 302 والمادة 7 من قانون المسطرة الجنائية؛ والقانون 103.13): إمكانية طلب جلسة سرية ولا مغلقة لحماية الخصوصية، وتأطير تدخل الجمعيات حسب الشروط القانونية.',
+  'Confidentialité, huis clos et accès à la justice (art. 302 et art. 7 du Code de procédure pénale ; loi 103.13) : demande de huis clos pour protéger la vie privée et encadrement de l’intervention associative.'
+ ]
 ];
 
-var S={l:0,s:'lang',w:0,ty:[],ag:0,h:[]};
+var B4A=[
+ 'مقتضى مرتبط بالعلاقة الزوجية (مقتضيات مجموعة القانون الجنائي وقانون المسطرة الجنائية): في بعض الجرائم بين الزوجين (مثل الطرد من بيت الزوجية أو السب)، يضع تنازل الزوج المتضرر حداً للمتابعة الجنائية وفق ما ينص عليه القانون.',
+ 'مقتضى عندو علاقة بالعلاقة الزوجية (مقتضيات القانون الجنائي وقانون المسطرة الجنائية): فبعض الجرائم بين الزوجين (بحال الطرد من بيت الزوجية ولا السب)، التنازل ديال الزوج المتضرر كيوقف المتابعة حسب القانون.',
+ 'Précision relative au lien conjugal (Code pénal et Code de procédure pénale) : pour certaines infractions entre époux, le retrait de plainte met fin aux poursuites selon la loi.'
+];
+
+var SRC=[
+ ['القانون رقم 103.13 المتعلق بمحاربة العنف ضد النساء (ظهير شريف رقم 1.18.19).','القانون رقم 103.13 المتعلق بمحاربة العنف ضد النساء (ظهير 1.18.19).','Loi n° 103.13 relative à la lutte contre les violences faites aux femmes (Dahir n° 1.18.19).'],
+ ['دليل المعايير النموذجية للتكفل بالنساء والأطفال الصادر عن رئاسة النيابة العامة (pmp.ma) ومنصة الاستماع والدعم والتوجيه (8350).','دليل المعايير النموذجية للتكفل بالنساء والأطفال ديال رئاسة النيابة العامة (pmp.ma) ومنصة الاستماع والدعم والتوجيه (8350).','Guide des standards modèles de prise en charge des femmes et enfants (Présidence du Ministère public — pmp.ma) et plateforme 8350.'],
+ ['مجموعة القانون الجنائي المغربي وقانون المسطرة الجنائي المغربي ومدونة الأسرة ومدونة الشغل.','مجموعة القانون الجنائي المغربي وقانون المسطرة الجنائي المغربي ومدونة الأسرة ومدونة الشغل.','Code pénal, Code de procédure pénale, Code de la famille et Code du travail.']
+];
+
+var S={l:0,s:'lang',w:0,ty:[],digExt:0,descTxt:'',autoDetected:false,ag:0,mn:0,dsb:0,h:[],exp:{},secs:[0,1,2,3,4,5,6],libQ:''};
 var M=document.getElementById('m');
 function t(a){return a[S.l]||a[0]}
 function dir(){document.documentElement.lang=['ar','ar','fr'][S.l];document.documentElement.dir=S.l==2?'ltr':'rtl'}
-function out(){document.body.innerHTML='';location.replace('https://www.google.com/search?q=weather')}
-function go(s){S.h.push(S.s);S.s=s;R();window.scrollTo(0,0)}
-function opt(x,v,txt,on){return '<button class="o'+(on?' on':'')+'" data-x="'+x+'" data-v="'+v+'">'+(on?'✓ ':'')+txt+'</button>'}
-function bk(){return S.h.length?'<button class="bk" data-x="bk">'+t(U.bk)+'</button>':''}
+
+function stopSpeech(){
+ if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
+ var sb=document.getElementById('spkbtn');
+ if(sb){sb.classList.remove('on');sb.setAttribute('aria-pressed','false');sb.textContent=t(U.spk)}
+}
+function out(){stopSpeech();document.body.innerHTML='';location.replace('https://www.google.com/search?q=weather')}
+function go(s){stopSpeech();if(S.s!==s)S.h.push(S.s);S.s=s;R();window.scrollTo(0,0);M.focus()}
+function opt(x,v,txt,on){return '<button class="o'+(on?' on':'')+'" type="button" data-x="'+x+'" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'✓ ':'')+txt+'</button>'}
+function bk(){return S.h.length?'<button class="bk" type="button" data-x="bk">'+t(U.bk)+'</button>':''}
 
 function getSelectedTypes(){
- var ts=S.ty.slice().sort();
- return ts.length?ts:[4];
+ var ts=S.ty.filter(function(x){return x<5}).sort();
+ return ts.length?ts:[2];
 }
 
-function buildSummaryText(){
- var ts=getSelectedTypes();
- var lawCards=getLawCards(ts,S.ag);
- var checklist=getChecklist(ts,S.ag);
- var lines=[
-  t(U.br)+' — '+t(U.rs),
-  '['+ts.map(function(i){return t(U.ty[i])}).join(' + ')+' | '+t(U.ag[S.ag])+']',
-  '---',
-  t(U.b1)+':',
-  ...ts.map(function(i){return '- '+t(B1_BY_TYPE[i])}),
-  t(U.b2)+':',
-  ...ts.map(function(i){return '- '+t(WHERE_BY_TYPE[i])}),
-  t(U.lw)+':',
-  ...lawCards.map(function(c){return '- '+t(c)}),
-  t(U.b3)+':',
-  ...checklist.map(function(c){return '- '+t(c)}),
-  t(U.b4)+':',
-  ...B4.map(function(a){return '- '+t(a)}),
-  ...(S.ag===0?['- '+t(B4A)]:[])
- ];
- return lines.join('\n');
+function classifyText(txt){
+ var q=(txt||'').toLowerCase();
+ var found=[];
+ if(/ضرب|جرح|خنق|دفع|صفع|ركل|دم|كسر|حرق|عنف جسدي|عصا|سكين|frapp|coup|bless|étrangl|physique/.test(q))found.push(0);
+ if(/اغتصاب|جنسي|تحرش|لمس|علاقة|هتك|تحرش بيا|اغتصب|viol|sexuel|harcèl|attouch/.test(q))found.push(1);
+ if(/سب|شتم|تهديد|إهانة|عزل|مراقبة|حبسني|إكراه|زواج|يسب|يهدد|خوف|نفس|insult|menac|humili|psycholog|mariage forcé/.test(q))found.push(2);
+ if(/نفقة|فلوس|مال|طرد|بيت الزوجية|سكن|عمل|خدمة|أجر|سرق|باع|دار|طردني|ما كيصرفش|pension|argent|expuls|domicile|travail|économique/.test(q))found.push(3);
+ if(/صور|تصاور|فيديو|رسائل|ميساج|حساب|واتساب|فيسبوك|انستغرام|تيك توك|نشر|تشهير|ابتزاز|كيهددني بنشر|photo|vidéo|message|compte|internet|numérique|chantage/.test(q)){
+  found.push(4);
+  if(/ابتزاز|كيهدد|ينشر|فلوس|مقابل|chantage|menace de diffus|extor/.test(q))S.digExt=1;
+ }
+ if(!found.length)found.push(2);
+ S.ty=found;
+ S.autoDetected=true;
+}
+
+function moreCard(id, lead, detail){
+ var open=!!S.exp[id];
+ return '<div class="c"><p class="sum-line">'+lead+'</p><div class="more-box"><button class="more-btn" type="button" data-x="more" data-id="'+id+'" aria-expanded="'+(open?'true':'false')+'">'+(open?t(U.less):t(U.more))+'</button>'+(open?'<p>'+detail+'</p>':'')+'</div></div>';
+}
+
+function buildReadableText(){
+ if(S.s==='res'){
+  var ts=getSelectedTypes();
+  var lawCards=getLawCards(ts,S.ag,S.digExt);
+  var checklist=getChecklist(ts,S.ag);
+  var lines=[
+   t(U.br)+' — '+t(U.rs),
+   '['+ts.map(function(i){return t(U.ty[i])}).join(' + ')+' | '+t(U.ag[S.ag])+' | '+t(U.mn[S.mn])+' | '+t(U.dsb[S.dsb])+']'
+  ];
+  if(S.secs.indexOf(0)>-1){
+   lines.push(t(U.b1)+':');
+   ts.forEach(function(i){lines.push('- '+t(B1_BY_TYPE[i])+' '+t(B1_MORE[i]))});
+   if(S.mn===1)lines.push('- '+t(U.minBox)+' '+t(U.minTxt));
+  }
+  if(S.secs.indexOf(1)>-1){
+   lines.push(t(U.b2)+':');
+   ts.forEach(function(i){lines.push('- '+t(WHERE_BY_TYPE[i]))});
+   lines.push(t(U.locTitle));
+   U.locSteps.forEach(function(st){lines.push('- '+t(st))});
+  }
+  if(S.secs.indexOf(2)>-1){
+   lines.push(t(U.sf)+': '+t(U.sft));
+  }
+  if(S.secs.indexOf(3)>-1){
+   lines.push(t(U.lw)+':');
+   lawCards.forEach(function(c){lines.push('- '+t(c))});
+  }
+  if(S.secs.indexOf(4)>-1){
+   lines.push(t(U.b3)+':');
+   checklist.forEach(function(c){lines.push('- '+t(c))});
+  }
+  if(S.secs.indexOf(5)>-1){
+   lines.push(t(U.b4)+':');
+   B4.forEach(function(a){lines.push('- '+t(a))});
+   if(S.ag===0)lines.push('- '+t(B4A));
+  }
+  if(S.secs.indexOf(6)>-1&&S.dsb>0){
+   lines.push(t(U.dsbBox)+' '+t(U.dsbLaw)+' '+t(U.dsbGuide[S.dsb]));
+  }
+  return lines.join('\n');
+ }
+ var clone=M.cloneNode(true);
+ var lgs=clone.querySelector('.lg');if(lgs)lgs.remove();
+ return clone.innerText || '';
+}
+
+function toggleSpeech(){
+ var sb=document.getElementById('spkbtn');
+ if(!('speechSynthesis' in window)){
+  alert(t(U.spkNo));
+  return;
+ }
+ if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+  stopSpeech();
+  return;
+ }
+ var rawTxt=buildReadableText().replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
+ if(!rawTxt)return;
+ window.speechSynthesis.cancel();
+ var utter=new SpeechSynthesisUtterance(rawTxt);
+ var voices=window.speechSynthesis.getVoices();
+ if(S.l===2){
+  utter.lang='fr-FR';
+  var frV=voices.find(function(v){return /fr/i.test(v.lang)});
+  if(frV)utter.voice=frV;
+ }else{
+  utter.lang='ar-SA';
+  var arV=voices.find(function(v){return /ar/i.test(v.lang)});
+  if(arV){utter.voice=arV;utter.lang=arV.lang}
+ }
+ utter.rate=0.95;
+ utter.onend=function(){stopSpeech()};
+ utter.onerror=function(){stopSpeech()};
+ if(sb){sb.classList.add('on');sb.setAttribute('aria-pressed','true');sb.textContent=t(U.spkStop)}
+ window.speechSynthesis.speak(utter);
+}
+
+if('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined){
+ window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices()};
 }
 
 function R(){
  document.getElementById('br').textContent=t(U.br);
- var ex=document.getElementById('ex');ex.textContent=t(U.ex);
+ document.getElementById('libbtn').textContent=t(U.libbtn);
+ document.getElementById('fbtn').textContent=t(U.fbtn);
+ document.getElementById('cbtn').textContent=t(U.cbtn);
+ document.getElementById('sbtn').textContent=t(U.sbtn);
+ var sb=document.getElementById('spkbtn');
+ if(sb&&!sb.classList.contains('on'))sb.textContent=t(U.spk);
+ var ex=document.getElementById('ex');ex.textContent=t(U.ex);ex.setAttribute('aria-label',t(U.ex));
  var h='',i;
- if(S.s=='lang'){
-  h='<h1>'+U.lg.join(' · ')+'</h1>'+opt('lang',0,'العربية')+opt('lang',1,'الدارجة')+opt('lang',2,'Français')+'<p class="m">'+U.pv.join('<br>')+'</p>';
+
+ if(S.s=='lib'){
+  var q=(S.libQ||'').trim().toLowerCase();
+  var filtered=LIBRARY.filter(function(item){
+   if(!q)return true;
+   return (item.ref+' '+item.cat+' '+item.ar+' '+item.dr+' '+item.fr).toLowerCase().indexOf(q)>-1;
+  });
+  h='<h1>'+t(U.libTitle)+'</h1>';
+  h+='<input type="search" class="search-inp" id="libSearch" placeholder="'+t(U.libSearch)+'" value="'+(S.libQ||'').replace(/"/g,'&quot;')+'">';
+  if(!filtered.length){
+   h+='<p class="m">'+t(U.libEmpty)+'</p>';
+  }else{
+   filtered.forEach(function(item){
+    var bodyTxt=S.l===2?item.fr:(S.l===1?item.dr:item.ar);
+    h+='<div class="c"><span class="law-tag">'+item.ref+' · '+item.cat+'</span><p>'+bodyTxt+'</p></div>';
+   });
+  }
+  h+=bk();
+ }else if(S.s=='lang'){
+  h='<h1>'+U.lg.join(' · ')+'</h1>'+opt('lang',0,'العربية',false)+opt('lang',1,'الدارجة',false)+opt('lang',2,'Français',false)+'<p class="m">'+U.pv.join('<br>')+'</p>';
  }else if(S.s=='d'){
-  h='<h1>'+t(U.q0)+'</h1>'+opt('go','em',t(U.y))+opt('go','who',t(U.n))+'<p class="m">'+t(U.pv)+'</p>';
+  h='<h1>'+t(U.q0)+'</h1>'+opt('go','em',t(U.y),false)+opt('go','who',t(U.n),false)+'<p class="m">'+t(U.pv)+'</p>';
  }else if(S.s=='em'){
-  h='<h1>'+t(U.em)+'</h1><p>'+t(U.emt)+'</p><a class="p dg" href="tel:19">'+t(U.p1)+'</a><a class="p dg" href="tel:177">'+t(U.p2)+'</a><button class="p" data-x="go" data-v="who" style="margin-top:28px">'+t(U.go)+'</button>'+bk();
+  h='<h1>'+t(U.em)+'</h1><p>'+t(U.emt)+'</p><a class="p dg" href="tel:8350">'+t(U.p3)+'</a><a class="p dg" href="tel:19">'+t(U.p1)+'</a><a class="p dg" href="tel:177">'+t(U.p2)+'</a><div class="c"><strong>'+t(U.altEmTitle)+'</strong><ul>';
+  U.altEmList.forEach(function(item){h+='<li>'+t(item)+'</li>'});
+  h+='</ul></div><button class="p" type="button" data-x="go" data-v="who" style="margin-top:22px">'+t(U.go)+'</button>'+bk();
  }else if(S.s=='who'){
-  h='<h1>'+t(U.q1)+'</h1>'+opt('w',0,t(U.w[0]))+opt('w',1,t(U.w[1]))+bk();
+  h='<h1>'+t(U.q1)+'</h1>'+opt('w',0,t(U.w[0]),false)+opt('w',1,t(U.w[1]),false)+bk();
  }else if(S.s=='ty'){
   h='<h1>'+t(U.q2)+'</h1>';
-  for(i=0;i<5;i++)h+=opt('ty',i,t(U.ty[i]),S.ty.indexOf(i)>-1);
-  h+='<button class="p" data-x="tyn"'+(S.ty.length?'':' disabled')+'>'+t(U.nx)+'</button>'+bk();
+  if(S.autoDetected){
+   h+='<div class="c" style="border-inline-start-color:#2e7d32"><p class="sum-line"><strong>'+t(U.detectedMsg)+'</strong></p></div>';
+  }
+  for(i=0;i<6;i++){
+   var isOn=S.ty.indexOf(i)>-1;
+   h+=opt('ty',i,t(U.ty[i]),isOn);
+   if(i===4 && isOn){
+    h+='<div class="sub-box"><strong>'+t(U.digExtQ)+'</strong><div class="sub-opts">';
+    h+='<button type="button" data-x="digext" data-v="1" class="'+(S.digExt===1?'on':'')+'">'+t(U.y)+'</button>';
+    h+='<button type="button" data-x="digext" data-v="0" class="'+(S.digExt===0?'on':'')+'">'+t(U.n)+'</button>';
+    h+='</div></div>';
+   }
+  }
+  h+='<button class="p" type="button" data-x="tyn"'+(S.ty.length?'':' disabled')+'>'+t(U.nx)+'</button>'+bk();
+ }else if(S.s=='desc'){
+  h='<h1>'+t(U.descTitle)+'</h1><p class="m">'+t(U.descSub)+'</p>';
+  h+='<textarea id="descBox" rows="4" placeholder="'+t(U.descPh)+'">'+(S.descTxt||'')+'</textarea>';
+  h+='<button class="p" type="button" data-x="analyze">'+t(U.analyzeBtn)+'</button>'+bk();
  }else if(S.s=='ag'){
   h='<h1>'+t(U.q3)+'</h1>';
-  for(i=0;i<4;i++)h+=opt('ag',i,t(U.ag[i]));
+  for(i=0;i<4;i++)h+=opt('ag',i,t(U.ag[i]),S.ag===i);
+  h+=bk();
+ }else if(S.s=='mn'){
+  h='<h1>'+t(U.q4)+'</h1>';
+  for(i=0;i<2;i++)h+=opt('mn',i,t(U.mn[i]),S.mn===i);
+  h+=bk();
+ }else if(S.s=='dsb'){
+  h='<h1>'+t(U.q5)+'</h1>';
+  for(i=0;i<4;i++)h+=opt('dsb',i,t(U.dsb[i]),S.dsb===i);
   h+=bk();
  }else{
   var ts=getSelectedTypes();
-  var lawCards=getLawCards(ts,S.ag);
+  var lawCards=getLawCards(ts,S.ag,S.digExt);
   var checklist=getChecklist(ts,S.ag);
 
   h='<h1>'+t(U.rs)+'</h1>';
   h+='<div>';
-  ts.forEach(function(idx){h+='<span class="badge">'+t(U.ty[idx])+'</span>'});
-  h+='<span class="badge">'+t(U.ag[S.ag])+'</span></div>';
+  ts.forEach(function(idx){
+   var lbl=t(U.ty[idx]);
+   if(idx===4 && S.digExt===1)lbl+=' (+ ابتزاز)';
+   h+='<span class="badge">'+lbl+'</span>';
+  });
+  h+='<span class="badge">'+t(U.ag[S.ag])+'</span>';
+  h+='<span class="badge">'+t(U.mn[S.mn])+'</span>';
+  h+='<span class="badge">'+t(U.dsb[S.dsb])+'</span></div>';
   if(S.w)h+='<p class="m">'+t(U.oth)+'</p>';
 
-  h+='<h2>'+t(U.b1)+'</h2><div class="c"><ul>';
-  ts.forEach(function(idx){h+='<li>'+t(B1_BY_TYPE[idx])+'</li>'});
-  h+='</ul><p><a href="tel:19">19</a> · <a href="tel:177">177</a></p></div>';
+  if(S.mn===1){
+   h+='<div class="c"><p><strong>'+t(U.minBox)+'</strong> '+t(U.minTxt)+'</p></div>';
+  }
 
-  h+='<h2>'+t(U.b2)+'</h2><div class="c"><ul>';
-  ts.forEach(function(idx){h+='<li>'+t(WHERE_BY_TYPE[idx])+'</li>'});
+  if(S.dsb>0){
+   h+='<div class="c"><p><strong>'+t(U.dsbBox)+'</strong></p><p>'+t(U.dsbLaw)+'</p><p>'+t(U.dsbGuide[S.dsb])+'</p></div>';
+  }
+
+  h+='<h2>'+t(U.b1)+'</h2>';
+  ts.forEach(function(idx){h+=moreCard('b1_'+idx,t(B1_BY_TYPE[idx]),t(B1_MORE[idx]))});
+  h+='<div class="c sec-extra"><strong>'+t(U.altEmTitle)+'</strong><ul>';
+  U.altEmList.forEach(function(item){h+='<li>'+t(item)+'</li>'});
+  h+='</ul><p class="m"><a href="tel:8350">🎧 8350</a> · <a href="tel:19">📞 19</a> · <a href="tel:177">📞 177</a></p></div>';
+
+  h+='<h2>'+t(U.b2)+'</h2>';
+  ts.forEach(function(idx){h+='<div class="c"><p class="sum-line">'+t(WHERE_BY_TYPE[idx])+'</p></div>'});
+  h+='<div class="c sec-extra"><strong>'+t(U.locTitle)+'</strong><ul>';
+  U.locSteps.forEach(function(st){h+='<li>'+t(st)+'</li>'});
   h+='</ul></div>';
 
-  h+='<h2>'+t(U.sf)+'</h2><div class="c"><p>'+t(U.sft)+'</p></div>';
+  h+='<h2>'+t(U.sf)+'</h2><div class="c"><p class="sum-line">🔐 '+t(U.sft)+'</p></div>';
 
   h+='<h2>'+t(U.lw)+'</h2>';
-  lawCards.forEach(function(c){h+='<div class="c"><p>'+t(c)+'</p></div>'});
+  lawCards.forEach(function(c,k){
+   var parts=t(c).split(' : ');
+   var lead=parts.length>1?parts[0]:t(c);
+   h+=moreCard('lw_'+S.ag+'_'+S.digExt+'_'+k,lead,t(c));
+  });
 
   h+='<h2>'+t(U.b3)+'</h2><div class="c"><ul>';
   checklist.forEach(function(c){h+='<li>'+t(c)+'</li>'});
   h+='</ul></div>';
 
   h+='<h2>'+t(U.b4)+'</h2><div class="c"><ul>';
-  B4.forEach(function(a){h+='<li>'+t(a)+'</li>'});
-  if(S.ag===0)h+='<li>'+t(B4A)+'</li>';
+  B4.forEach(function(a){h+='<li>🛡️ '+t(a)+'</li>'});
+  if(S.ag===0)h+='<li>⚖️ '+t(B4A)+'</li>';
   h+='</ul></div>';
 
-  h+='<button class="p" data-x="copy">'+t(U.cp)+'</button>';
-  h+='<button class="p sec" data-x="print">'+t(U.pr)+'</button>';
-  h+='<div class="toast" id="toast"></div>';
+  h+='<p class="m opts-grid-lbl"><strong>'+t(U.pick)+'</strong></p><div class="opts-grid">';
+  for(i=0;i<7;i++){
+   var chk=S.secs.indexOf(i)>-1;
+   h+='<label class="chk-pill"><input type="checkbox" data-x="sec" data-v="'+i+'"'+(chk?' checked':'')+'><span>'+t(U.secLabels[i])+'</span></label>';
+  }
+  h+='</div>';
 
-  h+='<h2>'+t(U.sr)+'</h2><div class="c"><ul>';
+  h+='<button class="p" type="button" data-x="copy">'+t(U.cp)+'</button>';
+  h+='<button class="p sec" type="button" data-x="print">'+t(U.pr)+'</button>';
+  h+='<div class="toast" id="toast" role="status" aria-live="polite"></div>';
+
+  h+='<h2 class="sec-extra">'+t(U.sr)+'</h2><div class="c sec-extra"><ul>';
   SRC.forEach(function(a){h+='<li>'+t(a)+'</li>'});
-  h+='<li><a href="https://adala.justice.gov.ma" target="_blank" rel="noopener">adala.justice.gov.ma</a> · <a href="https://www.social.gov.ma" target="_blank" rel="noopener">www.social.gov.ma</a></li></ul></div><p class="m">'+t(U.ds)+'</p>'+bk();
+  h+='<li><a href="https://www.pmp.ma" target="_blank" rel="noopener">www.pmp.ma</a> · <a href="https://adala.justice.gov.ma" target="_blank" rel="noopener">adala.justice.gov.ma</a> · <a href="https://www.social.gov.ma" target="_blank" rel="noopener">www.social.gov.ma</a></li></ul></div><p class="m sec-extra">'+t(U.ds)+'</p>'+bk();
  }
  M.innerHTML=h;
- M.insertAdjacentHTML('afterbegin','<div class="lg" style="margin-bottom:6px"><button data-x="lang" data-v="0"'+(S.l==0?' class="on"':'')+'>ع</button> <button data-x="lang" data-v="1"'+(S.l==1?' class="on"':'')+'>دارجة</button> <button data-x="lang" data-v="2"'+(S.l==2?' class="on"':'')+'>FR</button></div>');
+ M.insertAdjacentHTML('afterbegin','<div class="lg"><button type="button" data-x="lang" data-v="0"'+(S.l==0?' class="on"':'')+'>ع</button> <button type="button" data-x="lang" data-v="1"'+(S.l==1?' class="on"':'')+'>دارجة</button> <button type="button" data-x="lang" data-v="2"'+(S.l==2?' class="on"':'')+'>FR</button></div>');
 }
+
+document.addEventListener('input',function(e){
+ if(e.target.id==='libSearch'){
+  S.libQ=e.target.value;
+  var pos=e.target.selectionStart;
+  R();
+  var inp=document.getElementById('libSearch');
+  if(inp){inp.focus();inp.setSelectionRange(pos,pos)}
+ }
+ if(e.target.id==='descBox'){S.descTxt=e.target.value}
+});
+
 document.addEventListener('click',function(e){
  if(e.target.id=='ex'){out();return}
+ if(e.target.id=='libbtn'){
+  if(S.s==='lib'){S.s=S.h.pop()||'d';R()}
+  else{go('lib')}
+  return;
+ }
+ if(e.target.id=='fbtn'){
+  var isLg=document.documentElement.getAttribute('data-font')==='lg';
+  if(isLg){document.documentElement.removeAttribute('data-font');e.target.classList.remove('on');e.target.setAttribute('aria-pressed','false')}
+  else{document.documentElement.setAttribute('data-font','lg');e.target.classList.add('on');e.target.setAttribute('aria-pressed','true')}
+  return;
+ }
+ if(e.target.id=='cbtn'){
+  var isHi=document.documentElement.getAttribute('data-contrast')==='high';
+  if(isHi){document.documentElement.removeAttribute('data-contrast');e.target.classList.remove('on');e.target.setAttribute('aria-pressed','false')}
+  else{document.documentElement.setAttribute('data-contrast','high');e.target.classList.add('on');e.target.setAttribute('aria-pressed','true')}
+  return;
+ }
+ if(e.target.id=='sbtn'){
+  var isSim=document.documentElement.getAttribute('data-simple')==='on';
+  if(isSim){document.documentElement.removeAttribute('data-simple');e.target.classList.remove('on');e.target.setAttribute('aria-pressed','false')}
+  else{document.documentElement.setAttribute('data-simple','on');e.target.classList.add('on');e.target.setAttribute('aria-pressed','true')}
+  return;
+ }
+ if(e.target.id=='spkbtn'){toggleSpeech();return}
  var b=e.target.closest('[data-x]');if(!b)return;
  var x=b.dataset.x,v=b.dataset.v;
  if(x=='lang'){S.l=+v;dir();if(S.s=='lang'){S.s='d'}R()}
  else if(x=='go')go(v);
  else if(x=='w'){S.w=+v;go('ty')}
- else if(x=='ty'){v=+v;var k=S.ty.indexOf(v);if(k>-1)S.ty.splice(k,1);else S.ty.push(v);R()}
- else if(x=='tyn'){if(S.ty.length)go('ag')}
- else if(x=='ag'){S.ag=+v;go('res')}
+ else if(x=='ty'){
+  v=+v;
+  S.autoDetected=false;
+  if(v===5){
+   S.ty=[5];
+  }else{
+   var uIdx=S.ty.indexOf(5);
+   if(uIdx>-1)S.ty.splice(uIdx,1);
+   var k=S.ty.indexOf(v);
+   if(k>-1){
+    S.ty.splice(k,1);
+    if(v===4)S.digExt=0;
+   }else{
+    S.ty.push(v);
+   }
+  }
+  R();
+ }
+ else if(x=='digext'){S.digExt=+v;R()}
+ else if(x=='tyn'){
+  if(!S.ty.length)return;
+  if(S.ty.indexOf(5)>-1)go('desc');
+  else go('ag');
+ }
+ else if(x=='analyze'){
+  var box=document.getElementById('descBox');
+  if(box)S.descTxt=box.value;
+  classifyText(S.descTxt);
+  go('ty');
+ }
+ else if(x=='ag'){S.ag=+v;go('mn')}
+ else if(x=='mn'){S.mn=+v;go('dsb')}
+ else if(x=='dsb'){S.dsb=+v;go('res')}
+ else if(x=='more'){var id=b.dataset.id;S.exp[id]=!S.exp[id];R()}
+ else if(x=='sec'){
+  v=+v;
+  var idx=S.secs.indexOf(v);
+  if(idx>-1)S.secs.splice(idx,1);
+  else S.secs.push(v);
+  S.secs.sort();
+ }
  else if(x=='copy'){
-  var txt=buildSummaryText();
+  var txt=buildReadableText();
   var toast=document.getElementById('toast');
+  if(!txt.trim()){if(toast)toast.textContent=t(U.cpe);return}
   if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(txt).then(function(){if(toast)toast.textContent=t(U.cpd)}).catch(function(){if(toast)toast.textContent=t(U.cpd)});
-  }else if(toast){toast.textContent=t(U.cpd)}
+   navigator.clipboard.writeText(txt).then(function(){if(toast)toast.textContent=t(U.cpd)}).catch(function(){if(toast)toast.textContent=t(U.cpe)});
+  }else if(toast){toast.textContent=t(U.cpe)}
  }
  else if(x=='print'){window.print()}
- else if(x=='bk'){S.s=S.h.pop()||'d';R();window.scrollTo(0,0)}
+ else if(x=='bk'){S.s=S.h.pop()||'d';R();window.scrollTo(0,0);M.focus()}
 });
 var esc=0;
 document.addEventListener('keydown',function(e){if(e.key=='Escape'){esc++;if(esc>1)out();setTimeout(function(){esc=0},800)}});
